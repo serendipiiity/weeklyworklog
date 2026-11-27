@@ -103,6 +103,12 @@ select.week-select{
 }
 .badge-report{background:var(--ok-bg);color:var(--ok)}
 .badge-schedule{background:#eef4fa;color:var(--muted)}
+.badge-new{
+  background:#ffe8ea;color:#c0242c;border:1px solid #f3a0a6;
+  letter-spacing:.04em;
+}
+.week-note .new-bots{margin:8px 0 10px;padding-left:0;list-style:none}
+.week-note .new-bots li{margin:0 0 6px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .ondemand{
   background:var(--card);border:1px dashed #b7cfe3;border-radius:16px;padding:16px;margin-top:14px;
 }
@@ -194,7 +200,7 @@ select.week-select{
     <div class="site-nav">
       <div class="brand">
         <h1>秀娟ㄟBOT助理工作紀錄</h1>
-        <p>蝦皮 · 香藝　<span id="updated-at">11/27 11:17 已更新</span>　時間為台北時間</p>
+        <p>蝦皮 · 香藝　<span id="updated-at">11/27 15:51 已更新</span>　時間為台北時間</p>
       </div>
       <div class="view-toggle" role="tablist" aria-label="週誌與日曆切換">
         <button type="button" id="tab-log" role="tab" aria-controls="log-view" aria-pressed="true">週誌</button>
@@ -260,11 +266,13 @@ const LOGS = {
     note: "這一週的固定排程時程表是 11/24、11/25 之後才建立並確認的，當時還沒有彙整成週誌，所以沒有週誌紀錄。"
   },
   "2026-11-27": {
-    note: "本週是目前有實際回報可寫進週誌的第一週。11/27 下午之後的排程（例如 14:30 打包、15:30 香藝叫貨、晚上聊聊）整理當時還沒到點，因此沒有寫成已完成。",
+    note: "本週是目前有實際回報可寫進週誌的第一週。11/27 下午的 14:01 隔日訂單、14:30 出貨打包和 15:00 聊天室已有回報。15:30 香藝唆唆螺叫貨和晚上聊聊，整理時還沒看到結果回報，所以沒有寫成已完成。",
     highlights: [
       "11/27 是十一月最後一個週五，自然風／樂客來銷量庫存已更新，只有日式咖哩牛要補 2 包。",
       "香藝 Notion 於 11/27 09:13 更新，兩項要補貨，10:17 已傳給무무。",
-      "11/23～11/26 的蝦皮出貨檔已打包傳무무；11/27 下午打包尚未到點。",
+      "11/23～11/27 的蝦皮出貨檔已打包傳무무；11/27 共 38 件。",
+      "11/27 14:01 下午隔日到貨新增 5 筆，2:15 已通知무무。",
+      "11/27 15:00 蝦皮聊天室回了 2 位客人，待出貨 38 張沒有新的超重。",
       "14:30 打包排程已改成只在週一到週五跑。"
     ],
     shopee: {
@@ -278,7 +286,9 @@ const LOGS = {
             { source: "report", time: "11/26 14:30 後", text: "出貨檔和件數圖已回在무무「蝦皮訂單+出貨單」討論串，共 42 件。" },
             { source: "report", time: "11/27 08:00", text: "已傳무무：momo 店+ 今天有 1 筆全家店出待出貨。" },
             { source: "report", time: "11/27 上午", text: "自然風銷量更新後，把「日式咖哩牛要補 2 包、樂客來庫存都夠」傳到무무。另把帝兆確認的超重回覆範本交給聊天室；查完採購未到貨後回報帝兆。" },
-            { source: "report", time: "11/27 上午", text: "請「蝦皮訂單+出貨單放在這裡」把 14:30 打包改成只在週一到週五跑，已經改好，當天下午仍會跑。" }
+            { source: "report", time: "11/27 上午", text: "請「蝦皮訂單+出貨單放在這裡」把 14:30 打包改成只在週一到週五跑，已經改好，當天下午仍會跑。" },
+            { source: "report", time: "11/27 14:15", text: "把下午隔日到貨 5 筆的通知傳到무무主欄，寄件單檔名是「店-隔日到貨-5.pdf」。" },
+            { source: "report", time: "11/27 14:46–14:55", text: "在무무「蝦皮訂單+出貨單」討論串通知今天出貨檔可下載，總數 38 件。2:46 先傳了文字，壓縮檔「蝦皮出貨-20261127.zip」和「11-27今日件數」圖在 2:55 補傳到同一討論串。" }
           ]
         },
         {
@@ -299,7 +309,7 @@ const LOGS = {
             { source: "report", time: "11/24", text: "下午 5 筆，全天隔日合併為 16 件。" },
             { source: "report", time: "11/25", text: "下午 2 筆，全天隔日合併為 13 件。" },
             { source: "report", time: "11/26", text: "下午 5 筆，全天隔日合併為 14 件。" },
-            { source: "schedule", time: "11/27 14:01", text: "整理週誌時還沒到點，沒有寫成已完成。" }
+            { source: "report", time: "11/27 14:01", text: "下午新增隔日到貨 5 筆，寄件單「店-隔日到貨-5.pdf」，2:15 已請總管傳到무무。依商品排好的版本共 10 頁：電線保護套 2 筆、米粉河粉 2 筆、小熊毛毯 1 筆，存在桌面「今天蝦皮出貨」的「裝箱寄件單-隔日下午-依商品排列-20261127.pdf」。" }
           ]
         },
         {
@@ -309,7 +319,7 @@ const LOGS = {
             { source: "report", time: "11/24", text: "31 件：蝦皮隔日 16、店到店 12，7-11、全家、店到宅各 1，沒有 momo。" },
             { source: "report", time: "11/25", text: "30 件：7-11 3（蝦皮 2＋momo 1）、全家 1、店到店 12、隔日 13、店到宅 1。" },
             { source: "report", time: "11/26", text: "42 件：店到店 26、隔日 14、7-11 1、店到家宅配 1，沒有 momo。另有黑貓、嘉里各 1 件在壓縮檔裡，沒算進總數。" },
-            { source: "schedule", time: "11/27 14:30", text: "已確認當天下午照常跑，整理週誌時還沒到點。" }
+            { source: "report", time: "11/27 14:30", text: "壓縮檔「蝦皮出貨-20261127.zip」已做好。件數：7-11 0 件、全家 2 件（含 momo 1 件，已併入全家）、萊爾富 0、蝦皮店到店 13、蝦皮隔日 21（早上 16＋下午 5，已合併成店-隔日到貨-21.pdf）、店到家宅配 2，總數 38。總管 14:46 先在討論串傳文字通知，14:55 補傳壓縮檔和件數圖。" }
           ]
         },
         {
@@ -320,7 +330,8 @@ const LOGS = {
             { source: "report", time: "11/24", text: "下午回了 2 位只傳商品卡的買家。晚上買家 57apcfzjvt 問退貨原因，同事白師齊加入對話。emilly1114 曾申請取消，後來核對訂單仍是待出貨，會照常出。" },
             { source: "report", time: "11/25", text: "早上另回了 4 位買家。asd19971208 問店到店是不是最多 4 件，擬稿已交給總管確認。" },
             { source: "report", time: "11/26", text: "15:00 沒有要回的客人，待出貨 51 張沒有超重。23:00 回了 2 位，其中 0618_zhenqi 問缺貨何時有貨，用快捷訊息回大約 1～2 週。neword0123 理線夾贈送數量曾列入出貨留意，11/27 帝兆確認回覆後已從待處理拿掉。" },
-            { source: "report", time: "11/27 07:00", text: "回了 samtelin（胖胖水壺粉色 2000ml 有現貨）。hbjas3vql8 隔日到貨超重，商品淨重約 6.1 公斤、上限 4.5 公斤；06:57 那則其實沒傳出，08:56 已有人用 1n8nd 傳了超重通知。帝兆確認的超重回覆範本已交給聊天室。這輪沒有評價、沒有要開發票。" }
+            { source: "report", time: "11/27 07:00", text: "回了 samtelin（胖胖水壺粉色 2000ml 有現貨）。hbjas3vql8 隔日到貨超重，商品淨重約 6.1 公斤、上限 4.5 公斤；06:57 那則其實沒傳出，08:56 已有人用 1n8nd 傳了超重通知。帝兆確認的超重回覆範本已交給聊天室。這輪沒有評價、沒有要開發票。" },
+            { source: "report", time: "11/27 15:00", text: "回了 2 位客人。don5886 已取貨並評價，回了 5 星評價和感謝。secretgirlowo 問網路線保護套尺寸，已傳尺寸表，並回一條網路線選 10mm、長度可自己剪。待出貨 38 張沒有新的超重，沒有要查缺貨或要開發票的單；mintin59 還沒提供發票資料。hbjas3vql8 已在稍早人工回過，待處理清單是空的。" }
           ]
         },
         {
@@ -328,7 +339,8 @@ const LOGS = {
           items: [
             { source: "schedule", time: "平日 07:00", text: "查有統編的訂單，到 iMagic 開發票；有開就請總管通知무무。" },
             { source: "report", time: "11/23", text: "有統編訂單 261120RJN6641P，發票號碼 HW20529760，金額 542 元。" },
-            { source: "report", time: "11/26、11/27 上午", text: "聊天室這幾輪回報沒有要開發票。開發票助理本身本週沒有另看到完整回報。" }
+            { source: "report", time: "11/26、11/27 上午", text: "聊天室這幾輪回報沒有要開發票。開發票助理本身本週沒有另看到完整回報。" },
+            { source: "report", time: "11/27 15:00", text: "聊天室這輪回報沒有要開發票；mintin59 還沒提供發票資料。開發票助理本身本週仍沒有另看到完整回報。" }
           ]
         },
         {
@@ -337,7 +349,7 @@ const LOGS = {
             { source: "schedule", time: "平日 07:15–07:30", text: "查 momo 店+ 未出貨訂單（只看不出貨），有訂單就請總管 08:00 傳무무。" },
             { source: "report", time: "11/24、11/26", text: "打包回報當天沒有 momo 寄件單。" },
             { source: "report", time: "11/25", text: "當天件數含 momo 1 件，已併進 7-11 的 3 件裡。" },
-            { source: "report", time: "11/27", text: "有 1 筆全家店出待出貨，已請總管 08:00 傳무무。" }
+            { source: "report", time: "11/27", text: "有 1 筆全家店出待出貨，已請總管 08:00 傳무무。下午打包回報全家 2 件（含 momo 1 件，已併入全家）。" }
           ]
         },
         {
@@ -368,7 +380,8 @@ const LOGS = {
           name: "重新排列蝦皮訂單",
           items: [
             { source: "report", time: "11/23", text: "早上 71 筆裝箱寄件單已依商品排好，存在桌面「今天蝦皮出貨」；下午隔日 4 筆另外一份。" },
-            { source: "report", time: "11/25、11/26、11/27 上午", text: "總管回報裡都有提到，依商品排好的裝箱寄件單已放在桌面。" }
+            { source: "report", time: "11/25、11/26、11/27 上午", text: "總管回報裡都有提到，依商品排好的裝箱寄件單已放在桌面。" },
+            { source: "report", time: "11/27 下午", text: "店-隔日到貨下午 5 筆已依商品排好（10 頁）：電線保護套 2（含單買排線固定座 20 個那筆）、米粉河粉 2、其他 1（小熊毛毯）。已存桌面「今天蝦皮出貨」的「裝箱寄件單-隔日下午-依商品排列-20261127.pdf」。" }
           ]
         },
         {
@@ -386,7 +399,8 @@ const LOGS = {
           name: "7.下載香藝訂單",
           items: [
             { source: "schedule", time: "平日 07:00、12:01、15:30", text: "07:00、12:01 檢查漏打的訂單與銷貨單；15:30 看唆唆螺 LINE 叫貨，有新叫貨就直接打單儲存，再交歸檔與列印，結果請總管傳무무，沒有就不出聲。11/27 起，原本 13:00、16:00 已改成 15:30 一次，當天下午才第一次跑。" },
-            { source: "schedule", time: "本週結果", text: "總管對話裡還沒看到本週漏打檢查或叫貨打單的結果回報，所以沒有寫已完成的筆數。" }
+            { source: "schedule", time: "本週漏打檢查", text: "總管對話裡還沒看到本週 07:00、12:01 漏打檢查的結果回報，所以沒有寫已完成的筆數。" },
+            { source: "schedule", time: "11/27 15:30", text: "這是改成 15:30 後的第一次排程。整理週誌時，總管對話裡還沒看到叫貨打單或「沒有新叫貨」的結果回報，所以沒有寫成已完成。" }
           ]
         },
         {
@@ -663,15 +677,25 @@ function renderItems(items){
     </li>`).join("")}</ol>`;
 }
 
+function newBadge(isNew){
+  return isNew ? ' <span class="badge badge-new">當周新增</span>' : "";
+}
+
+function renderNewBots(list){
+  if(!list || !list.length) return "";
+  return `<ul class="new-bots">${list.map(b=>`
+    <li><span class="badge badge-new">當周新增</span><strong>${escapeHtml(b.name||"")}</strong>${b.text?" "+escapeHtml(b.text):""}</li>`).join("")}</ul>`;
+}
+
 function renderGroup(title, countText, group){
   const cards=(group.scheduled||[]).map(bot=>`
     <article class="card">
-      <h4>${bot.name}</h4>
+      <h4>${bot.name}${newBadge(bot.isNew)}</h4>
       ${renderItems(bot.items)}
     </article>`).join("");
   const demand=(group.onDemand||[]).map(bot=>`
     <article class="card">
-      <h4>${bot.name}</h4>
+      <h4>${bot.name}${newBadge(bot.isNew)}</h4>
       ${renderItems(bot.items)}
     </article>`).join("");
   const idle=(group.idle||[]).map(n=>`<span>${n}</span>`).join("");
@@ -705,7 +729,8 @@ function renderLog(){
     box.innerHTML=`<div class="empty-card"><h3>這週還沒有紀錄</h3><p>${reason}</p></div>`;
     return;
   }
-  const note=data.note?`<div class="week-note"><strong>本週說明</strong>${data.note}${
+  const hasIntro=!!(data.note || (data.newBots&&data.newBots.length) || (data.highlights&&data.highlights.length));
+  const note=hasIntro?`<div class="week-note"><strong>本週說明</strong>${renderNewBots(data.newBots)}${data.note||""}${
     data.highlights?`<ul>${data.highlights.map(h=>"<li>"+h+"</li>").join("")}</ul>`:""
   }</div>`:"";
   box.innerHTML=note

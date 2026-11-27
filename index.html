@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>秀娟ㄟBOT助理工作日誌</title>
+<meta name="description" content="蝦皮與香藝助理的每週工作日誌，可依週五瀏覽，也可切換日曆查看排程。">
+<style>
+:root{
+  --ink:#243b53;
+  --muted:#607a94;
+  --accent:#3b82c4;
+  --accent-dark:#25649b;
+  --primary:#327bb9;
+  --line:#d5e3f0;
+  --line-2:#bdd7ee;
+  --bg:#f3f8fd;
+  --card:#fff;
+  --chip:#edf6fe;
+  --weekend:#cf3f4b;
+  --ok:#1f7a4d;
+  --ok-bg:#e8f6ee;
+  --warn:#8a5a12;
+  --warn-bg:#fff6e5;
+  --shadow:0 8px 24px #285b8c0c;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  line-height:1.65}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #1e6099;outline-offset:3px}
+[hidden]{display:none!important}
+
+.site-header{
+  background:#fbfdff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;
+}
+.site-nav{
+  max-width:1180px;margin:auto;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+.brand{display:flex;flex-direction:column;gap:2px;min-width:0}
+.brand h1{margin:0;font-size:22px;letter-spacing:.3px;font-weight:800}
+.brand p{margin:0;color:var(--muted);font-size:13px}
+.view-toggle{display:flex;background:#e7f2fc;border:1px solid var(--line-2);border-radius:12px;padding:3px;gap:3px}
+.view-toggle button{
+  border:0;background:transparent;color:var(--accent-dark);font-weight:700;min-height:40px;
+  padding:6px 16px;border-radius:9px;
+}
+.view-toggle button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 4px #285b8c18}
+
+main{max-width:1180px;margin:auto;padding:28px 18px 72px}
+
+.weekbar,.monthbar{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:18px;
+}
+.week-title h2,.monthbar h2{margin:0;font-size:26px;line-height:1.3}
+.week-title p{margin:6px 0 0;color:var(--muted);font-size:14px}
+.nav-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.btn{
+  border:1px solid var(--line-2);background:#fff;color:var(--accent-dark);border-radius:10px;
+  padding:10px 14px;font-weight:600;min-height:42px;white-space:nowrap;
+}
+.btn:hover{background:#e7f2fc}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--primary);color:#fff;border-color:var(--primary)}
+.btn.primary:hover{background:var(--accent-dark)}
+select.week-select{
+  border:1px solid var(--line-2);background:#fff;border-radius:10px;padding:10px 12px;min-height:42px;
+  color:var(--ink);font-weight:600;max-width:100%;
+}
+
+.week-note,.empty-card,.day-panel,.source-foot{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);
+}
+.week-note{margin-bottom:22px;color:#35536f;font-size:14px}
+.week-note strong{display:block;margin-bottom:6px;font-size:15px;color:var(--ink)}
+.week-note ul{margin:8px 0 0;padding-left:1.2em}
+.empty-card{text-align:center;padding:48px 20px}
+.empty-card h3{margin:0 0 8px;font-size:20px}
+.empty-card p{margin:0;color:var(--muted);max-width:36em;margin-inline:auto}
+
+.section{margin:0 0 28px}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 12px}
+.section-head h3{margin:0;font-size:20px}
+.section-head span{color:var(--muted);font-size:13px}
+
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;
+  box-shadow:var(--shadow);min-width:0;
+}
+.card h4{margin:0 0 10px;font-size:16px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.card ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.card li{
+  border:1px solid #bfd8ed;border-left:3px solid var(--accent);border-radius:8px;
+  background:var(--chip);padding:8px 10px;font-size:14px;color:#244d70;
+}
+.card li .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:4px}
+.time{font-size:12px;font-weight:700;color:var(--accent-dark)}
+.badge{
+  display:inline-flex;align-items:center;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700;letter-spacing:.02em;
+}
+.badge-report{background:var(--ok-bg);color:var(--ok)}
+.badge-schedule{background:#eef4fa;color:var(--muted)}
+.ondemand{
+  background:var(--card);border:1px dashed #b7cfe3;border-radius:16px;padding:16px;margin-top:14px;
+}
+.ondemand h4{margin:0 0 8px;font-size:15px}
+.ondemand .idle{margin:8px 0 0;color:var(--muted);font-size:13px}
+.idle-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.idle-tags span{
+  background:#f5f8fc;border:1px solid var(--line);color:var(--muted);border-radius:999px;
+  padding:3px 10px;font-size:12px;
+}
+
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin:0 0 12px;color:var(--muted)}
+.legend b{font-weight:700}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle}
+.dot-log{background:var(--primary)}
+.dot-today{background:transparent;box-shadow:inset 0 0 0 2px var(--primary)}
+.cal-tip{color:var(--muted);font-size:12px;margin:0 0 12px}
+
+.cal-scroll{overflow:auto;border:1px solid #cbdff0;border-radius:14px;background:#fff}
+.weekdays,.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));min-width:720px}
+.weekdays{background:#e7f2fc}
+.weekdays span{text-align:center;font-weight:600;font-size:13px;padding:12px}
+.weekdays span:first-child,.weekdays span:last-child{color:var(--weekend)}
+.day{
+  min-height:128px;padding:8px;border-top:1px solid #dbe8f4;border-right:1px solid #dbe8f4;
+  background:#fff;text-align:left;width:100%;color:inherit;display:flex;flex-direction:column;gap:4px;align-items:stretch;
+}
+.day:nth-child(7n){border-right:0}
+.day.outside{background:#f5f8fc}
+.day.outside .num{color:#8399ac}
+.day.in-week{background:#f3f8fd}
+.day.selected{background:#d4e9fb;box-shadow:inset 0 0 0 2px var(--accent)}
+.day-head{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.num{
+  display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;
+  font-size:13px;font-weight:700;color:#426482;border-radius:50%;
+}
+.day.weekend .num{color:var(--weekend)}
+.day.today .num{background:#e7f2fc;outline:2px solid currentColor}
+.day.has-log .mark{
+  background:var(--primary);color:#fff;border-radius:999px;font-size:10px;font-weight:700;padding:1px 7px;white-space:nowrap;
+}
+.chips{display:flex;flex-direction:column;gap:4px;margin-top:2px}
+.chip{
+  display:block;width:100%;border:1px solid #bfd8ed;border-left:3px solid var(--accent);border-radius:7px;
+  background:var(--chip);color:#244d70;padding:5px 6px;font-size:11px;line-height:1.45;text-align:left;overflow-wrap:anywhere;
+}
+.chip.xiangyi{border-left-color:#2a9a6f;background:#eef8f3}
+.chip.special{border-left-color:#c9842a;background:#fff8ee}
+.day-panel{margin-top:16px}
+.day-panel h3{margin:0 0 6px;font-size:18px}
+.day-panel .panel-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.day-panel ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.day-panel li{
+  border:1px solid #bfd8ed;border-left:3px solid var(--accent);border-radius:8px;background:var(--chip);
+  padding:8px 10px;font-size:14px;
+}
+.day-panel li.xiangyi{border-left-color:#2a9a6f;background:#eef8f3}
+.day-panel li.special{border-left-color:#c9842a;background:#fff8ee}
+.source-foot{margin-top:28px;color:var(--muted);font-size:13px}
+
+@media(max-width:860px){
+  .cards{grid-template-columns:1fr}
+  .brand h1{font-size:19px}
+  .week-title h2,.monthbar h2{font-size:22px}
+  main{padding:22px 14px 56px}
+}
+@media(max-width:600px){
+  .site-nav{padding:14px}
+  .cal-tip{display:block}
+  .day{min-height:108px;padding:6px}
+  .chip{font-size:10px;padding:4px}
+}
+</style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-nav">
+      <div class="brand">
+        <h1>秀娟ㄟBOT助理工作日誌</h1>
+        <p>蝦皮 · 香藝　每週五彙整　時間為台北時間</p>
+      </div>
+      <div class="view-toggle" role="tablist" aria-label="檢視切換">
+        <button type="button" id="tab-log" role="tab" aria-controls="log-view" aria-pressed="true">日誌</button>
+        <button type="button" id="tab-cal" role="tab" aria-controls="calendar-view" aria-pressed="false">日曆</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="log-view" aria-labelledby="week-heading">
+      <div class="weekbar">
+        <div class="week-title">
+          <h2 id="week-heading"></h2>
+          <p id="week-range"></p>
+        </div>
+        <div class="nav-actions">
+          <select class="week-select" id="week-select" aria-label="選擇週五" hidden></select>
+          <button type="button" class="btn" id="prev-week" aria-label="上一個週五">‹</button>
+          <button type="button" class="btn" id="this-week">本週</button>
+          <button type="button" class="btn" id="next-week" aria-label="下一個週五">›</button>
+        </div>
+      </div>
+      <div id="log-content"></div>
+    </section>
+
+    <section id="calendar-view" hidden aria-labelledby="month-heading">
+      <div class="monthbar">
+        <h2 id="month-heading"></h2>
+        <div class="nav-actions">
+          <button type="button" class="btn" id="prev-month" aria-label="上一個月">‹</button>
+          <button type="button" class="btn" id="this-month">本月</button>
+          <button type="button" class="btn" id="next-month" aria-label="下一個月">›</button>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="dot dot-log"></i><b>有週誌</b>的週五</span>
+        <span><i class="dot dot-today"></i>今天</span>
+        <span style="color:#cf3f4b">六日為紅色日期</span>
+        <span>格子裡的小標籤是固定排程，不是完成紀錄</span>
+      </div>
+      <p class="cal-tip">月曆可左右滑動。點日期會看到當天排程，並可跳到那一週的日誌；有「週誌」標記的週五代表那週已有紀錄。</p>
+      <div class="cal-scroll">
+        <div class="weekdays" aria-hidden="true">
+          <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+        </div>
+        <div class="calendar" id="calendar" aria-label="每月日曆"></div>
+      </div>
+      <div class="day-panel" id="day-panel"></div>
+    </section>
+
+    <p class="source-foot">
+      數字與結果只來自 \蝦皮總管/、\香藝總管/ 對話裡的實際回報，以及兩份已確認的固定排程時程表。
+      沒有來源的數量或結果不會寫進週誌。之後若要新增一週，請在本檔案的 <code>LOGS</code> 物件裡，用該週週五的日期當鍵即可。
+    </p>
+  </main>
+
+<script>
+/* =============================================================================
+ * 週誌資料：鍵是該週的週五（YYYY-MM-DD）。帝兆之後每週在這裡加一筆即可。
+ * source: "report"＝總管對話裡的實際回報；"schedule"＝依已確認排程表列出，沒有當日結果。
+ * empty: true 時只顯示說明，不要當作有做完例行工作。
+ * ============================================================================= */
+const LOGS = {
+  "2026-11-20": {
+    empty: true,
+    note: "這一週的固定排程時程表是 11/24、11/25 之後才建立並確認的，當時還沒有彙整成週誌，所以沒有週誌紀錄。"
+  },
+  "2026-11-27": {
+    note: "本週是目前有實際回報可寫進週誌的第一週。11/27 下午之後的排程（例如 14:30 打包、15:30 香藝叫貨、晚上聊聊）整理當時還沒到點，因此沒有寫成已完成。",
+    highlights: [
+      "11/27 是十一月最後一個週五，自然風／樂客來銷量庫存已更新，只有日式咖哩牛要補 2 包。",
+      "香藝 Notion 於 11/27 09:13 更新，兩項要補貨，10:17 已傳給무무。",
+      "11/23～11/26 的蝦皮出貨檔已打包傳무무；11/27 下午打包尚未到點。",
+      "14:30 打包排程已改成只在週一到週五跑。"
+    ],
+    shopee: {
+      scheduled: [
+        {
+          name: "蝦皮總管",
+          items: [
+            { source: "schedule", time: "每天 07:20、15:20、23:20；平日 08:00", text: "時程表已確認：待處理事項傳到 Google Chat「무무」；平日 08:00 傳 momo 新訊息清單和待出貨筆數。本週不是每一輪都在對話裡看到完整回報，以下只寫有實際結果的。" },
+            { source: "report", time: "11/24 14:30 後", text: "把當天蝦皮出貨檔通知傳給무무，共 31 件。" },
+            { source: "report", time: "11/25 14:30 後", text: "把當天出貨壓縮檔傳給무무，共 30 件。件數圖曾傳失敗（一則訊息只能附一個檔），檔案在壓縮檔裡。" },
+            { source: "report", time: "11/26 14:30 後", text: "出貨檔和件數圖已回在무무「蝦皮訂單+出貨單」討論串，共 42 件。" },
+            { source: "report", time: "11/27 08:00", text: "已傳무무：momo 店+ 今天有 1 筆全家店出待出貨。" },
+            { source: "report", time: "11/27 上午", text: "自然風銷量更新後，把「日式咖哩牛要補 2 包、樂客來庫存都夠」傳到무무。另把帝兆確認的超重回覆範本交給聊天室；查完採購未到貨後回報帝兆。" },
+            { source: "report", time: "11/27 上午", text: "請「蝦皮訂單+出貨單放在這裡」把 14:30 打包改成只在週一到週五跑，已經改好，當天下午仍會跑。" }
+          ]
+        },
+        {
+          name: "7.下載蝦皮訂單",
+          items: [
+            { source: "schedule", time: "平日 07:00；07:00–12:50 每 10 分鐘", text: "下載訂單、揀貨單、米粉圖傳 LINE 群組「今日出貨米粉數量」、轉銷貨單、更新庫存、產生寄件編號，裝箱寄件單交重新排列蝦皮訂單。開機後把揀貨單、寄件單放到桌面。時程表註記：排程常登不進 A1，有時由主聊天接手補跑。" },
+            { source: "report", time: "11/23", text: "當天訂單 72 筆，銷貨單 20261123001～072 都開好；新竹託運單號 5085426861。揀貨單和寄件單在桌面。" },
+            { source: "report", time: "11/25", text: "早上回報當天出貨 27 筆（店到店 12、隔日 11、7-11 2、全家 1、宅配 1），銷貨單、寄件單、揀貨單都做好了。" },
+            { source: "report", time: "11/26", text: "38 筆銷貨單（20261126001～038）和寄件編號完成。dorara0612 的「大米米粉 細 - 100g(短約18cm)」在鼎新還沒對應品號，銷貨單沒轉、也沒有寄件編號。黑貓、嘉里隔天取件。" },
+            { source: "report", time: "11/27 上午", text: "32 筆全部轉成銷貨單並產生寄件編號，沒有未對應品項。米粉圖合計 45，已傳到 LINE 群組「今日出貨米粉數量」。" }
+          ]
+        },
+        {
+          name: "14.01下載蝦皮隔日訂單",
+          items: [
+            { source: "schedule", time: "平日 14:01", text: "處理下午新增的隔日到貨訂單：轉銷貨單、寄件編號、PDF，有新單請總管通知무무。" },
+            { source: "report", time: "11/23", text: "下午新增隔日到貨 4 筆，裝箱寄件單另外排成一份。" },
+            { source: "report", time: "11/24", text: "下午 5 筆，全天隔日合併為 16 件。" },
+            { source: "report", time: "11/25", text: "下午 2 筆，全天隔日合併為 13 件。" },
+            { source: "report", time: "11/26", text: "下午 5 筆，全天隔日合併為 14 件。" },
+            { source: "schedule", time: "11/27 14:01", text: "整理週誌時還沒到點，沒有寫成已完成。" }
+          ]
+        },
+        {
+          name: "蝦皮訂單+出貨單放在這裡",
+          items: [
+            { source: "schedule", time: "平日 14:30（最晚 14:45）", text: "把當天出貨檔和各物流件數圖打包成壓縮檔，請總管傳到무무「蝦皮訂單+出貨單」討論串。本週確認改成只在週一到週五跑。" },
+            { source: "report", time: "11/24", text: "31 件：蝦皮隔日 16、店到店 12，7-11、全家、店到宅各 1，沒有 momo。" },
+            { source: "report", time: "11/25", text: "30 件：7-11 3（蝦皮 2＋momo 1）、全家 1、店到店 12、隔日 13、店到宅 1。" },
+            { source: "report", time: "11/26", text: "42 件：店到店 26、隔日 14、7-11 1、店到家宅配 1，沒有 momo。另有黑貓、嘉里各 1 件在壓縮檔裡，沒算進總數。" },
+            { source: "schedule", time: "11/27 14:30", text: "已確認當天下午照常跑，整理週誌時還沒到點。" }
+          ]
+        },
+        {
+          name: "蝦皮聊天室",
+          items: [
+            { source: "schedule", time: "每天 07:00、15:00、23:00", text: "回蝦皮聊聊、看評價、要開發票、待出貨超重檢查，回報蝦皮總管。" },
+            { source: "report", time: "11/23", text: "早、午兩輪沒有要回的新訊息。晚上回了 3 位買家（退貨商品已寄出、河粉現貨、毛毯已寄出運送中）。待出貨沒有超重。" },
+            { source: "report", time: "11/24", text: "下午回了 2 位只傳商品卡的買家。晚上買家 57apcfzjvt 問退貨原因，同事白師齊加入對話。emilly1114 曾申請取消，後來核對訂單仍是待出貨，會照常出。" },
+            { source: "report", time: "11/25", text: "早上另回了 4 位買家。asd19971208 問店到店是不是最多 4 件，擬稿已交給總管確認。" },
+            { source: "report", time: "11/26", text: "15:00 沒有要回的客人，待出貨 51 張沒有超重。23:00 回了 2 位，其中 0618_zhenqi 問缺貨何時有貨，用快捷訊息回大約 1～2 週。neword0123 理線夾贈送數量曾列入出貨留意，11/27 帝兆確認回覆後已從待處理拿掉。" },
+            { source: "report", time: "11/27 07:00", text: "回了 samtelin（胖胖水壺粉色 2000ml 有現貨）。hbjas3vql8 隔日到貨超重，商品淨重約 6.1 公斤、上限 4.5 公斤；06:57 那則其實沒傳出，08:56 已有人用 1n8nd 傳了超重通知。帝兆確認的超重回覆範本已交給聊天室。這輪沒有評價、沒有要開發票。" }
+          ]
+        },
+        {
+          name: "蝦皮開發票",
+          items: [
+            { source: "schedule", time: "平日 07:00", text: "查有統編的訂單，到 iMagic 開發票；有開就請總管通知무무。" },
+            { source: "report", time: "11/23", text: "有統編訂單 261120RJN6641P，發票號碼 HW20529760，金額 542 元。" },
+            { source: "report", time: "11/26、11/27 上午", text: "聊天室這幾輪回報沒有要開發票。開發票助理本身本週沒有另看到完整回報。" }
+          ]
+        },
+        {
+          name: "蝦皮MO+出貨",
+          items: [
+            { source: "schedule", time: "平日 07:15–07:30", text: "查 momo 店+ 未出貨訂單（只看不出貨），有訂單就請總管 08:00 傳무무。" },
+            { source: "report", time: "11/24、11/26", text: "打包回報當天沒有 momo 寄件單。" },
+            { source: "report", time: "11/25", text: "當天件數含 momo 1 件，已併進 7-11 的 3 件裡。" },
+            { source: "report", time: "11/27", text: "有 1 筆全家店出待出貨，已請總管 08:00 傳무무。" }
+          ]
+        },
+        {
+          name: "蝦皮MO+回覆訊息",
+          items: [
+            { source: "schedule", time: "平日 07:30", text: "只檢查 momo 有沒有新訊息（不回覆客人），有就交給總管 08:00 傳무무。" },
+            { source: "report", time: "11/24", text: "momo 店+ 後台還沒登入，下午和晚上兩輪沒跑成。" },
+            { source: "report", time: "11/25", text: "已登入。買家彭*珠問即食珍珠室溫可放多久，帝兆後來說已處理。未回評論裡的一星要回報，一般未回評論和違規下架可不提醒。" }
+          ]
+        },
+        {
+          name: "更新蝦皮起床上班了",
+          items: [
+            { source: "schedule", time: "每週一 14:30；每兩週週三 09:00；每月最後一個週五 09:00", text: "週一更新米粉 30 天銷量庫存（第一次 11/30）；週三更新 1688 頁 45 天（12/2、12/16…）；最後一個週五更新自然風、樂客來 60 天。" },
+            { source: "report", time: "11/27 09:00", text: "十一月最後一個週五，自然風和樂客來的銷量、庫存都更新好了。只有自然風的日式咖哩牛要補 2 包，樂客來庫存都夠，總管正傳무무。" },
+            { source: "schedule", time: "米粉、1688", text: "這兩項第一次分別是 11/30、12/2，本週還沒跑，沒有寫成已做。" }
+          ]
+        },
+        {
+          name: "蝦皮1~2星評價",
+          items: [
+            { source: "schedule", time: "每週五 09:00", text: "整理本週 1～2 星評價，擬回覆草稿給帝兆確認後才發布。本週在總管對話裡還沒看到這次的回報，所以沒有寫成已完成。" }
+          ]
+        }
+      ],
+      onDemand: [
+        {
+          name: "重新排列蝦皮訂單",
+          items: [
+            { source: "report", time: "11/23", text: "早上 71 筆裝箱寄件單已依商品排好，存在桌面「今天蝦皮出貨」；下午隔日 4 筆另外一份。" },
+            { source: "report", time: "11/25、11/26、11/27 上午", text: "總管回報裡都有提到，依商品排好的裝箱寄件單已放在桌面。" }
+          ]
+        },
+        {
+          name: "蝦皮打採購、進貨單",
+          items: [
+            { source: "report", time: "11/27 上午", text: "只查詢、沒有改單。香藝未到：粗大米米粉 500 克還差 25 包、細大米米粉 500 克還差 20 包、越南河粉寬版 500 克 40 包還沒到。樂客來 11/10 那張：蘋果果露 2.5 公斤 10 瓶、黑糖珍珠 9,000 個都還沒到。備註跟數量總管核算後是對得上的。" }
+          ]
+        }
+      ],
+      idle: ["改蝦皮庫存貨架名稱","蝦皮聊天問GPT","蝦皮紅袋100克價格調整","照片去背","蝦皮要銷貨","蝦皮無品號建採購單","幫我採購一下蝦皮","月底蝦皮記帳（本月是 11/30 才跑）"]
+    },
+    xiangyi: {
+      scheduled: [
+        {
+          name: "7.下載香藝訂單",
+          items: [
+            { source: "schedule", time: "平日 07:00、12:01、15:30", text: "07:00、12:01 檢查漏打的訂單與銷貨單；15:30 看唆唆螺 LINE 叫貨，有新叫貨就直接打單儲存，再交歸檔與列印，結果請總管傳무무，沒有就不出聲。11/27 起，原本 13:00、16:00 已改成 15:30 一次，當天下午才第一次跑。" },
+            { source: "schedule", time: "本週結果", text: "總管對話裡還沒看到本週漏打檢查或叫貨打單的結果回報，所以沒有寫已完成的筆數。" }
+          ]
+        },
+        {
+          name: "更新香藝Notion月銷量",
+          items: [
+            { source: "schedule", time: "每週五 09:00；每月 1 號 09:00", text: "週五更新 Notion「香藝庫存(+效期)」的 30 天銷量和庫存，有要補貨的請總管傳무무，以後不再寄信。每月 1 號寫入「上月銷量」（第一次 12/1）。" },
+            { source: "report", time: "11/27 09:13", text: "Notion 已更新。要補貨兩項，10:17 已請總管用 Google Chat 傳給무무：LZH01002 絕－原汁濃縮 5 公斤（庫存 5，30 天銷量 44，未到貨無）；GOL01003 濃酸菜濃縮 1 公斤（庫存 12，30 天銷量 14，未到貨無）。" }
+          ]
+        }
+      ],
+      onDemand: [
+        {
+          name: "香藝總管",
+          items: [
+            { source: "report", time: "11/27 09:18–09:27", text: "把 11/26 的訂單／銷貨單依討論串重傳給무무：冷凍訂單有大社 001、永康 003；涼麵訂單有大社 002；香藝銷貨單有大社 004、苓雅 005。各則文字和圖都只傳一次。" },
+            { source: "report", time: "11/27 10:17", text: "把原汁濃縮、濃酸菜濃縮兩項補貨通知傳給무무，只傳一次。" },
+            { source: "report", time: "11/27 上午", text: "銷貨單／訂單相關圖片是由「香藝銷貨單圖片傳這裡」「香藝訂單圖片傳這裡」交來後，再由總管傳到무무。這兩個助理本身沒有另寫獨立結果。" }
+          ]
+        },
+        {
+          name: "香藝採購、進貨",
+          items: [
+            { source: "report", time: "11/27 上午", text: "查富客來未進貨：20260701001 蘋果、荔枝各 60 瓶未進（帝兆說這張已停止，沒有動它）；20261111001 蘋果 2.5 公斤 26 瓶。後來進貨單已存好，單號 20261126002，日期 11/26，蘋果濃縮 26 瓶，共 5,980 元。" }
+          ]
+        }
+      ],
+      idle: ["香藝破損要銷貨","香藝唆唆螺款項"]
+    }
+  }
+};
+
+/* 日曆上顯示的固定排程（依 11/27 已確認的時程表，不是完成紀錄） */
+const DAILY_CHIPS = {
+  weekday: [
+    { cls: "", text: "蝦皮 07:00 訂單／發票／聊聊" },
+    { cls: "", text: "MO+ 出貨、訊息；總管傳무무" },
+    { cls: "xiangyi", text: "香藝 07:00、12:01 查漏單" },
+    { cls: "", text: "14:01 隔日、14:30 打包" },
+    { cls: "xiangyi", text: "香藝 15:30 唆唆螺叫貨" },
+    { cls: "", text: "15:00／23:00 聊聊與待處理" }
+  ],
+  weekend: [
+    { cls: "", text: "聊聊 07:00／15:00／23:00" },
+    { cls: "", text: "總管待處理 07:20／15:20／23:20" },
+    { cls: "xiangyi", text: "香藝平日排程不跑" }
+  ]
+};
+
+const DAY_SCHEDULE = {
+  weekday: [
+    { cls: "", time: "07:00", text: "蝦皮聊天室：回聊聊、看評價、開發票、超重檢查" },
+    { cls: "", time: "07:00", text: "7.下載蝦皮訂單：下載訂單、揀貨、米粉圖、銷貨單、庫存、寄件編號" },
+    { cls: "", time: "07:00", text: "蝦皮開發票：查有統編的訂單並開立（遇假日跳過）" },
+    { cls: "", time: "07:00–12:50 每 10 分鐘", text: "7.下載蝦皮訂單：電腦有開機就把揀貨單、寄件單放到桌面" },
+    { cls: "", time: "07:15–07:30", text: "蝦皮MO+出貨：查未出貨訂單，有就請總管 08:00 傳무무" },
+    { cls: "", time: "07:20", text: "蝦皮總管：把待處理傳到무무" },
+    { cls: "", time: "07:30", text: "蝦皮MO+回覆訊息：只檢查新訊息，不回客人" },
+    { cls: "xiangyi", time: "07:00", text: "7.下載香藝訂單：檢查漏打的訂單與銷貨單" },
+    { cls: "", time: "08:00", text: "蝦皮總管：傳 momo 新訊息清單和待出貨筆數" },
+    { cls: "xiangyi", time: "12:01", text: "7.下載香藝訂單：再查過去 7 天有沒有漏打" },
+    { cls: "", time: "14:01", text: "14.01下載蝦皮隔日訂單：處理下午新增的隔日到貨" },
+    { cls: "", time: "14:30", text: "蝦皮訂單+出貨單放在這裡：打包出貨檔傳무무（只在週一到週五）" },
+    { cls: "", time: "15:00", text: "蝦皮聊天室：同早上那輪" },
+    { cls: "", time: "15:20", text: "蝦皮總管：把待處理傳到무무" },
+    { cls: "xiangyi", time: "15:30", text: "7.下載香藝訂單：看唆唆螺 LINE 叫貨並打單" },
+    { cls: "", time: "23:00", text: "蝦皮聊天室：同早上那輪" },
+    { cls: "", time: "23:20", text: "蝦皮總管：把待處理傳到무무" }
+  ],
+  weekend: [
+    { cls: "", time: "07:00、15:00、23:00", text: "蝦皮聊天室：回聊聊、看評價、超重檢查" },
+    { cls: "", time: "07:20、15:20、23:20", text: "蝦皮總管：把待處理傳到무무" }
+  ],
+  extra: [
+    { when: "monday", cls: "special", time: "週一 14:30", text: "更新蝦皮起床上班了：更新米粉 30 天銷量和庫存（第一次 11/30）" },
+    { when: "friday", cls: "special", time: "週五 09:00", text: "蝦皮1~2星評價：整理本週 1～2 星評價並擬回覆草稿" },
+    { when: "friday", cls: "xiangyi", time: "週五 09:00", text: "更新香藝Notion月銷量：更新 30 天銷量和庫存，有補貨請總管傳무무" },
+    { when: "biweeklyWed", cls: "special", time: "每兩週週三 09:00", text: "更新蝦皮起床上班了：更新 1688 頁 45 天銷量和庫存（12/2、12/16、12/30…）" },
+    { when: "lastFriday", cls: "special", time: "每月最後一個週五 09:00", text: "更新蝦皮起床上班了：更新自然風、樂客來 60 天銷量和庫存" },
+    { when: "monthStart", cls: "xiangyi", time: "每月 1 號 09:00", text: "更新香藝Notion月銷量：寫入 26 個品項「上月銷量」（第一次 12/1）" },
+    { when: "lastWeekday", cls: "special", time: "每月最後一個平日 15:00", text: "月底蝦皮記帳：把新到貨補記到小毛記帳網站（本月是 11/30）" }
+  ]
+};
+
+const WEEKDAY_NAMES = ["日","一","二","三","四","五","六"];
+
+function pad(n){ return String(n).padStart(2,"0"); }
+function toISO(d){ return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()); }
+function parseISO(s){ const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); }
+function addDays(d,n){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()+n); }
+function fridayOf(d){
+  const day=d.getDay();
+  return addDays(d, day===0 ? -2 : 5-day);
+}
+function mondayOf(friday){ return addDays(friday, -4); }
+function sundayOf(friday){ return addDays(friday, 2); }
+function fmtLong(d){ return d.getFullYear()+"年"+(d.getMonth()+1)+"月"+d.getDate()+"日（"+WEEKDAY_NAMES[d.getDay()]+"）"; }
+function fmtShort(d){ return (d.getMonth()+1)+"/"+d.getDate()+"（"+WEEKDAY_NAMES[d.getDay()]+"）"; }
+function isWeekend(d){ return d.getDay()===0 || d.getDay()===6; }
+function lastFridayOfMonth(y,m){
+  const last=new Date(y,m+1,0);
+  return addDays(last, last.getDay()===0 ? -2 : 5-last.getDay());
+}
+function lastWeekdayOfMonth(y,m){
+  const last=new Date(y,m+1,0);
+  while(isWeekend(last)) last.setDate(last.getDate()-1);
+  return last;
+}
+function isBiweeklyWed(d){
+  if(d.getDay()!==3) return false;
+  const anchors=["2026-12-02","2026-12-16","2026-12-30"];
+  const t=toISO(d);
+  if(anchors.includes(t)) return true;
+  const a=parseISO("2026-12-02");
+  const diff=Math.round((d-a)/86400000);
+  return diff%14===0 && d>=a;
+}
+
+function extrasFor(d){
+  const list=[];
+  const iso=toISO(d);
+  if(d.getDay()===1) list.push(...DAY_SCHEDULE.extra.filter(x=>x.when==="monday"));
+  if(d.getDay()===5) list.push(...DAY_SCHEDULE.extra.filter(x=>x.when==="friday"));
+  if(isBiweeklyWed(d)) list.push(...DAY_SCHEDULE.extra.filter(x=>x.when==="biweeklyWed"));
+  if(toISO(lastFridayOfMonth(d.getFullYear(),d.getMonth()))===iso) list.push(...DAY_SCHEDULE.extra.filter(x=>x.when==="lastFriday"));
+  if(d.getDate()===1) list.push(...DAY_SCHEDULE.extra.filter(x=>x.when==="monthStart"));
+  if(toISO(lastWeekdayOfMonth(d.getFullYear(),d.getMonth()))===iso) list.push(...DAY_SCHEDULE.extra.filter(x=>x.when==="lastWeekday"));
+  return list;
+}
+
+function hasLog(fridayISO){
+  const w=LOGS[fridayISO];
+  return !!(w && !w.empty);
+}
+
+const today=new Date();
+const todayISO=toISO(today);
+const currentFriday=fridayOf(today);
+
+let view="log";
+let selectedFriday=new Date(currentFriday);
+let viewMonth=new Date(today.getFullYear(), today.getMonth(), 1);
+let selectedDay=new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+function $(id){ return document.getElementById(id); }
+
+function knownFridays(){
+  const set=new Set(Object.keys(LOGS));
+  set.add(toISO(currentFriday));
+  const prev=toISO(addDays(currentFriday,-7));
+  const next=toISO(addDays(currentFriday,7));
+  set.add(prev); set.add(next);
+  return [...set].sort().reverse();
+}
+
+function renderSelect(){
+  const sel=$("week-select");
+  const cur=toISO(selectedFriday);
+  const weeks=knownFridays();
+  if(!weeks.includes(cur)) weeks.push(cur);
+  weeks.sort().reverse();
+  sel.innerHTML=weeks.map(iso=>{
+    const d=parseISO(iso);
+    const mark=hasLog(iso)?"（有紀錄）":(LOGS[iso]&&LOGS[iso].empty?"（沒有紀錄）":"（尚未有紀錄）");
+    const now=iso===toISO(currentFriday)?" · 本週":"";
+    return `<option value="${iso}"${iso===cur?" selected":""}>${fmtLong(d)}${now} ${mark}</option>`;
+  }).join("");
+}
+
+function badge(source){
+  return source==="report"
+    ? '<span class="badge badge-report">實際回報</span>'
+    : '<span class="badge badge-schedule">依排程</span>';
+}
+
+function renderItems(items){
+  return `<ol>${items.map(it=>`
+    <li>
+      <div class="meta"><span class="time">${it.time||""}</span>${badge(it.source)}</div>
+      <div>${it.text}</div>
+    </li>`).join("")}</ol>`;
+}
+
+function renderGroup(title, countText, group){
+  const cards=(group.scheduled||[]).map(bot=>`
+    <article class="card">
+      <h4>${bot.name}</h4>
+      ${renderItems(bot.items)}
+    </article>`).join("");
+  const demand=(group.onDemand||[]).map(bot=>`
+    <article class="card">
+      <h4>${bot.name}</h4>
+      ${renderItems(bot.items)}
+    </article>`).join("");
+  const idle=(group.idle||[]).map(n=>`<span>${n}</span>`).join("");
+  return `
+    <section class="section">
+      <div class="section-head"><h3>${title}</h3><span>${countText}</span></div>
+      <div class="cards">${cards}</div>
+      <div class="ondemand">
+        <h4>有需要才用</h4>
+        ${demand || "<p class='idle'>這一週沒有看到這類助理的實際回報。</p>"}
+        ${idle?`<p class="idle">本週沒有看到動用：</p><div class="idle-tags">${idle}</div>`:""}
+      </div>
+    </section>`;
+}
+
+function renderLog(){
+  const fri=selectedFriday;
+  const iso=toISO(fri);
+  const mon=mondayOf(fri);
+  const sun=sundayOf(fri);
+  $("week-heading").textContent=fmtLong(fri)+"週誌";
+  $("week-range").textContent="本週 "+fmtShort(mon)+" ～ "+fmtShort(sun);
+  $("prev-week").disabled=false;
+  $("next-week").disabled=false;
+  renderSelect();
+
+  const data=LOGS[iso];
+  const box=$("log-content");
+  if(!data || data.empty){
+    const reason=(data && data.note) ? data.note : "這週還沒有紀錄。";
+    box.innerHTML=`<div class="empty-card"><h3>這週還沒有紀錄</h3><p>${reason}</p></div>`;
+    return;
+  }
+  const note=data.note?`<div class="week-note"><strong>本週說明</strong>${data.note}${
+    data.highlights?`<ul>${data.highlights.map(h=>"<li>"+h+"</li>").join("")}</ul>`:""
+  }</div>`:"";
+  box.innerHTML=note
+    + renderGroup("蝦皮", "有固定排程的助理，以及本週有回報的臨時工作", data.shopee||{scheduled:[],onDemand:[],idle:[]})
+    + renderGroup("香藝", "有固定排程的助理，以及本週有回報的臨時工作", data.xiangyi||{scheduled:[],onDemand:[],idle:[]});
+}
+
+function chipsFor(d){
+  const base=isWeekend(d)?DAILY_CHIPS.weekend:DAILY_CHIPS.weekday;
+  const extra=extrasFor(d).map(x=>({cls:x.cls,text:x.time+" "+x.text.split("：")[0]}));
+  // Keep calendar cells short.
+  return isWeekend(d)?base.concat(extra):[
+    ...base.slice(0,3),
+    ...extra,
+    ...base.slice(3,5)
+  ];
+}
+
+function renderCalendar(){
+  const y=viewMonth.getFullYear(), m=viewMonth.getMonth();
+  $("month-heading").textContent=y+"年"+(m+1)+"月";
+  const first=new Date(y,m,1);
+  const start=addDays(first, -first.getDay());
+  const selectedFriISO=toISO(selectedFriday);
+  const selectedISO=toISO(selectedDay);
+  let html="";
+  for(let i=0;i<42;i++){
+    const d=addDays(start,i);
+    const iso=toISO(d);
+    const friISO=toISO(fridayOf(d));
+    const classes=["day"];
+    if(d.getMonth()!==m) classes.push("outside");
+    if(isWeekend(d)) classes.push("weekend");
+    if(iso===todayISO) classes.push("today");
+    if(friISO===selectedFriISO) classes.push("in-week");
+    if(iso===selectedISO) classes.push("selected");
+    if(hasLog(friISO) && d.getDay()===5) classes.push("has-log");
+    const mark=(hasLog(friISO) && d.getDay()===5)?'<span class="mark">週誌</span>':'';
+    const chips=chipsFor(d).slice(0,4).map(c=>`<span class="chip ${c.cls}">${c.text}</span>`).join("");
+    html+=`<button type="button" class="${classes.join(" ")}" data-date="${iso}" aria-pressed="${iso===selectedISO}">
+      <span class="day-head"><span class="num">${d.getDate()}</span>${mark}</span>
+      <span class="chips">${chips}</span>
+    </button>`;
+  }
+  $("calendar").innerHTML=html;
+  renderDayPanel();
+}
+
+function dayTasks(d){
+  const base=isWeekend(d)?DAY_SCHEDULE.weekend:DAY_SCHEDULE.weekday;
+  return base.concat(extrasFor(d));
+}
+
+function renderDayPanel(){
+  const d=selectedDay;
+  const fri=fridayOf(d);
+  const friISO=toISO(fri);
+  const logged=hasLog(friISO);
+  const emptyNote=LOGS[friISO] && LOGS[friISO].empty ? LOGS[friISO].note : (logged?"":"這週還沒有紀錄。");
+  const tasks=dayTasks(d).map(t=>`<li class="${t.cls||""}"><div class="meta"><span class="time">${t.time}</span><span class="badge badge-schedule">當日排程</span></div><div>${t.text}</div></li>`).join("");
+  $("day-panel").innerHTML=`
+    <h3>${fmtLong(d)}</h3>
+    <p class="cal-tip">${d.getDay()===5?"這天是週五，":"這一週的週五是 "+fmtLong(fri)+"。"} ${
+      logged?"這週已有週誌紀錄。":emptyNote
+    } 下列是這天的固定排程，不是完成紀錄。</p>
+    <div class="panel-actions">
+      <button type="button" class="btn primary" id="goto-log">${logged?"查看本週日誌":"查看本週日誌（尚無紀錄也可開）"}</button>
+    </div>
+    <ul>${tasks}</ul>
+  `;
+  $("goto-log").onclick=()=>{ selectedFriday=fridayOf(selectedDay); setView("log"); };
+}
+
+function setView(next){
+  view=next;
+  $("tab-log").setAttribute("aria-pressed", String(view==="log"));
+  $("tab-cal").setAttribute("aria-pressed", String(view==="cal"));
+  $("log-view").hidden=view!=="log";
+  $("calendar-view").hidden=view!=="cal";
+  if(view==="log") renderLog();
+  else {
+    viewMonth=new Date(selectedDay.getFullYear(), selectedDay.getMonth(), 1);
+    renderCalendar();
+  }
+  const friISO=toISO(selectedFriday);
+  const dayISO=toISO(selectedDay);
+  location.hash=view==="log"?("log/"+friISO):("calendar/"+dayISO);
+}
+
+function applyHash(){
+  const raw=(location.hash||"").replace(/^#/,"");
+  if(raw.startsWith("calendar/")){
+    const s=raw.slice(9);
+    if(/^\d{4}-\d{2}-\d{2}$/.test(s)){ selectedDay=parseISO(s); selectedFriday=fridayOf(selectedDay); }
+    view="cal";
+  } else if(raw.startsWith("calendar")){
+    view="cal";
+  } else if(raw.startsWith("log/")){
+    const s=raw.slice(4);
+    if(/^\d{4}-\d{2}-\d{2}$/.test(s)){ selectedFriday=fridayOf(parseISO(s)); selectedDay=new Date(selectedFriday); }
+    view="log";
+  } else if(/^\d{4}-\d{2}-\d{2}$/.test(raw)){
+    selectedFriday=fridayOf(parseISO(raw)); selectedDay=new Date(selectedFriday); view="log";
+  }
+}
+
+$("tab-log").onclick=()=>setView("log");
+$("tab-cal").onclick=()=>setView("cal");
+$("prev-week").onclick=()=>{ selectedFriday=addDays(selectedFriday,-7); selectedDay=new Date(selectedFriday); renderLog(); location.hash="log/"+toISO(selectedFriday); };
+$("next-week").onclick=()=>{ selectedFriday=addDays(selectedFriday,7); selectedDay=new Date(selectedFriday); renderLog(); location.hash="log/"+toISO(selectedFriday); };
+$("this-week").onclick=()=>{ selectedFriday=new Date(currentFriday); selectedDay=new Date(today.getFullYear(),today.getMonth(),today.getDate()); renderLog(); location.hash="log/"+toISO(selectedFriday); };
+$("week-select").onchange=e=>{ selectedFriday=fridayOf(parseISO(e.target.value)); selectedDay=new Date(selectedFriday); renderLog(); location.hash="log/"+toISO(selectedFriday); };
+$("prev-month").onclick=()=>{ viewMonth=new Date(viewMonth.getFullYear(), viewMonth.getMonth()-1, 1); renderCalendar(); };
+$("next-month").onclick=()=>{ viewMonth=new Date(viewMonth.getFullYear(), viewMonth.getMonth()+1, 1); renderCalendar(); };
+$("this-month").onclick=()=>{ viewMonth=new Date(today.getFullYear(), today.getMonth(), 1); selectedDay=new Date(today.getFullYear(),today.getMonth(),today.getDate()); selectedFriday=fridayOf(selectedDay); renderCalendar(); };
+$("calendar").addEventListener("click",e=>{
+  const btn=e.target.closest("button.day");
+  if(!btn) return;
+  selectedDay=parseISO(btn.dataset.date);
+  selectedFriday=fridayOf(selectedDay);
+  // Clicking the 週誌 mark (or a Friday that has a log) can stay on calendar with panel; user uses the button to jump.
+  renderCalendar();
+  location.hash="calendar/"+toISO(selectedDay);
+});
+
+window.addEventListener("hashchange",()=>{ applyHash(); setView(view); });
+applyHash();
+setView(view);
+</script>
+</body>
+</html>

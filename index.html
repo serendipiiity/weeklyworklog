@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>秀娟ㄟBOT助理工作日誌</title>
-<meta name="description" content="蝦皮與香藝助理的每週工作日誌，可依週五瀏覽，也可切換日曆查看排程。">
+<title>秀娟ㄟBOT助理工作紀錄</title>
+<meta name="description" content="蝦皮與香藝助理的每週工作紀錄，可依週五瀏覽，也可切換日曆查看排程。">
 <style>
 :root{
   --ink:#243b53;
@@ -70,7 +70,7 @@ select.week-select{
   color:var(--ink);font-weight:600;max-width:100%;
 }
 
-.week-note,.empty-card,.day-panel,.source-foot{
+.week-note,.empty-card,.day-panel{
   background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);
 }
 .week-note{margin-bottom:22px;color:#35536f;font-size:14px}
@@ -140,8 +140,20 @@ select.week-select{
   display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;
   font-size:13px;font-weight:700;color:#426482;border-radius:50%;
 }
-.day.weekend .num{color:var(--weekend)}
 .day.today .num{background:#e7f2fc;outline:2px solid currentColor}
+.day.holiday .num,.day.holiday .holiday-name{color:#cf3f4b}
+.day.makeup .num,.day.makeup .holiday-name{color:#206fc1}
+.day.today.holiday .num{color:#cf3f4b;background:#fff1f2}
+.day.today.makeup .num{color:#206fc1;background:#e7f2fc}
+.holiday-name{font-size:11px;line-height:1.45;color:#607a94;margin:0 0 2px;overflow-wrap:anywhere}
+.dot-holiday{background:#cf3f4b}
+.dot-makeup{background:#206fc1}
+.legend .leg-red{color:#cf3f4b}
+.legend .leg-blue{color:#206fc1}
+.holiday-status{color:var(--muted);font-size:12px;margin:0 0 12px}
+.day-flag{margin:0 0 8px;font-size:14px;font-weight:700}
+.day-flag.holiday{color:#cf3f4b}
+.day-flag.makeup{color:#206fc1}
 .day.has-log .mark{
   background:var(--primary);color:#fff;border-radius:999px;font-size:10px;font-weight:700;padding:1px 7px;white-space:nowrap;
 }
@@ -162,7 +174,6 @@ select.week-select{
 }
 .day-panel li.xiangyi{border-left-color:#2a9a6f;background:#eef8f3}
 .day-panel li.special{border-left-color:#c9842a;background:#fff8ee}
-.source-foot{margin-top:28px;color:var(--muted);font-size:13px}
 
 @media(max-width:860px){
   .cards{grid-template-columns:1fr}
@@ -182,11 +193,11 @@ select.week-select{
   <header class="site-header">
     <div class="site-nav">
       <div class="brand">
-        <h1>秀娟ㄟBOT助理工作日誌</h1>
-        <p>蝦皮 · 香藝　<span id="updated-at">11/27 11:06 已更新</span>　時間為台北時間</p>
+        <h1>秀娟ㄟBOT助理工作紀錄</h1>
+        <p>蝦皮 · 香藝　<span id="updated-at">11/27 11:17 已更新</span>　時間為台北時間</p>
       </div>
-      <div class="view-toggle" role="tablist" aria-label="檢視切換">
-        <button type="button" id="tab-log" role="tab" aria-controls="log-view" aria-pressed="true">日誌</button>
+      <div class="view-toggle" role="tablist" aria-label="週誌與日曆切換">
+        <button type="button" id="tab-log" role="tab" aria-controls="log-view" aria-pressed="true">週誌</button>
         <button type="button" id="tab-cal" role="tab" aria-controls="calendar-view" aria-pressed="false">日曆</button>
       </div>
     </div>
@@ -219,12 +230,13 @@ select.week-select{
         </div>
       </div>
       <div class="legend">
+        <span class="leg-red">● 放假日／國定假日／六日</span>
+        <span class="leg-blue">● 補班日</span>
         <span><i class="dot dot-log"></i><b>有週誌</b>的週五</span>
         <span><i class="dot dot-today"></i>今天</span>
-        <span style="color:#cf3f4b">六日為紅色日期</span>
-        <span>格子裡的小標籤是固定排程，不是完成紀錄</span>
       </div>
-      <p class="cal-tip">月曆可左右滑動。點日期會看到當天排程，並可跳到那一週的日誌；有「週誌」標記的週五代表那週已有紀錄。</p>
+      <p class="cal-tip">月曆可左右滑動。點日期會看到當天排程，並可跳到那一週的週誌；有「週誌」標記的週五代表那週已有紀錄。格子裡的小標籤是固定排程，不是完成紀錄。</p>
+      <p class="holiday-status" id="holiday-status" role="status"></p>
       <div class="cal-scroll">
         <div class="weekdays" aria-hidden="true">
           <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
@@ -234,10 +246,6 @@ select.week-select{
       <div class="day-panel" id="day-panel"></div>
     </section>
 
-    <p class="source-foot">
-      數字與結果只來自 \蝦皮總管/、\香藝總管/ 對話裡的實際回報，以及兩份已確認的固定排程時程表。
-      沒有來源的數量或結果不會寫進週誌。之後若要新增一週，請在本檔案的 <code>LOGS</code> 物件裡，用該週週五的日期當鍵即可。
-    </p>
   </main>
 
 <script>
@@ -513,6 +521,100 @@ function hasLog(fridayISO){
   return !!(w && !w.empty);
 }
 
+
+/* 假日資料：imsyuan/taiwan-holidays（行政院行事曆，經 jsDelivr CDN）。
+ * 執行時會再向 CDN 抓該年完整日曆；2026、2027 已內嵌同一來源作為備援。 */
+const HOLIDAY_CDN = "https://cdn.jsdelivr.net/gh/imsyuan/taiwan-holidays/data";
+const holidaySeed = {"2026":[{"date":"20260101","isHoliday":true,"description":"開國紀念日"},{"date":"20260102","isHoliday":false,"description":""},{"date":"20260103","isHoliday":true,"description":""},{"date":"20260104","isHoliday":true,"description":""},{"date":"20260105","isHoliday":false,"description":""},{"date":"20260106","isHoliday":false,"description":""},{"date":"20260107","isHoliday":false,"description":""},{"date":"20260108","isHoliday":false,"description":""},{"date":"20260109","isHoliday":false,"description":""},{"date":"20260110","isHoliday":true,"description":""},{"date":"20260111","isHoliday":true,"description":""},{"date":"20260112","isHoliday":false,"description":""},{"date":"20260113","isHoliday":false,"description":""},{"date":"20260114","isHoliday":false,"description":""},{"date":"20260115","isHoliday":false,"description":""},{"date":"20260116","isHoliday":false,"description":""},{"date":"20260117","isHoliday":true,"description":""},{"date":"20260118","isHoliday":true,"description":""},{"date":"20260119","isHoliday":false,"description":""},{"date":"20260120","isHoliday":false,"description":""},{"date":"20260121","isHoliday":false,"description":""},{"date":"20260122","isHoliday":false,"description":""},{"date":"20260123","isHoliday":false,"description":""},{"date":"20260124","isHoliday":true,"description":""},{"date":"20260125","isHoliday":true,"description":""},{"date":"20260126","isHoliday":false,"description":""},{"date":"20260127","isHoliday":false,"description":""},{"date":"20260128","isHoliday":false,"description":""},{"date":"20260129","isHoliday":false,"description":""},{"date":"20260130","isHoliday":false,"description":""},{"date":"20260131","isHoliday":true,"description":""},{"date":"20260201","isHoliday":true,"description":""},{"date":"20260202","isHoliday":false,"description":""},{"date":"20260203","isHoliday":false,"description":""},{"date":"20260204","isHoliday":false,"description":""},{"date":"20260205","isHoliday":false,"description":""},{"date":"20260206","isHoliday":false,"description":""},{"date":"20260207","isHoliday":true,"description":""},{"date":"20260208","isHoliday":true,"description":""},{"date":"20260209","isHoliday":false,"description":""},{"date":"20260210","isHoliday":false,"description":""},{"date":"20260211","isHoliday":false,"description":""},{"date":"20260212","isHoliday":false,"description":""},{"date":"20260213","isHoliday":false,"description":""},{"date":"20260214","isHoliday":true,"description":""},{"date":"20260215","isHoliday":true,"description":"小年夜"},{"date":"20260216","isHoliday":true,"description":"農曆除夕"},{"date":"20260217","isHoliday":true,"description":"春節"},{"date":"20260218","isHoliday":true,"description":"春節"},{"date":"20260219","isHoliday":true,"description":"春節"},{"date":"20260220","isHoliday":true,"description":"補假"},{"date":"20260221","isHoliday":true,"description":""},{"date":"20260222","isHoliday":true,"description":""},{"date":"20260223","isHoliday":false,"description":""},{"date":"20260224","isHoliday":false,"description":""},{"date":"20260225","isHoliday":false,"description":""},{"date":"20260226","isHoliday":false,"description":""},{"date":"20260227","isHoliday":true,"description":"補假"},{"date":"20260228","isHoliday":true,"description":"和平紀念日"},{"date":"20260301","isHoliday":true,"description":""},{"date":"20260302","isHoliday":false,"description":""},{"date":"20260303","isHoliday":false,"description":""},{"date":"20260304","isHoliday":false,"description":""},{"date":"20260305","isHoliday":false,"description":""},{"date":"20260306","isHoliday":false,"description":""},{"date":"20260307","isHoliday":true,"description":""},{"date":"20260308","isHoliday":true,"description":""},{"date":"20260309","isHoliday":false,"description":""},{"date":"20260310","isHoliday":false,"description":""},{"date":"20260311","isHoliday":false,"description":""},{"date":"20260312","isHoliday":false,"description":""},{"date":"20260313","isHoliday":false,"description":""},{"date":"20260314","isHoliday":true,"description":""},{"date":"20260315","isHoliday":true,"description":""},{"date":"20260316","isHoliday":false,"description":""},{"date":"20260317","isHoliday":false,"description":""},{"date":"20260318","isHoliday":false,"description":""},{"date":"20260319","isHoliday":false,"description":""},{"date":"20260320","isHoliday":false,"description":""},{"date":"20260321","isHoliday":true,"description":""},{"date":"20260322","isHoliday":true,"description":""},{"date":"20260323","isHoliday":false,"description":""},{"date":"20260324","isHoliday":false,"description":""},{"date":"20260325","isHoliday":false,"description":""},{"date":"20260326","isHoliday":false,"description":""},{"date":"20260327","isHoliday":false,"description":""},{"date":"20260328","isHoliday":true,"description":""},{"date":"20260329","isHoliday":true,"description":""},{"date":"20260330","isHoliday":false,"description":""},{"date":"20260331","isHoliday":false,"description":""},{"date":"20260401","isHoliday":false,"description":""},{"date":"20260402","isHoliday":false,"description":""},{"date":"20260403","isHoliday":true,"description":"補假"},{"date":"20260404","isHoliday":true,"description":"兒童節"},{"date":"20260405","isHoliday":true,"description":"清明節"},{"date":"20260406","isHoliday":true,"description":"補假"},{"date":"20260407","isHoliday":false,"description":""},{"date":"20260408","isHoliday":false,"description":""},{"date":"20260409","isHoliday":false,"description":""},{"date":"20260410","isHoliday":false,"description":""},{"date":"20260411","isHoliday":true,"description":""},{"date":"20260412","isHoliday":true,"description":""},{"date":"20260413","isHoliday":false,"description":""},{"date":"20260414","isHoliday":false,"description":""},{"date":"20260415","isHoliday":false,"description":""},{"date":"20260416","isHoliday":false,"description":""},{"date":"20260417","isHoliday":false,"description":""},{"date":"20260418","isHoliday":true,"description":""},{"date":"20260419","isHoliday":true,"description":""},{"date":"20260420","isHoliday":false,"description":""},{"date":"20260421","isHoliday":false,"description":""},{"date":"20260422","isHoliday":false,"description":""},{"date":"20260423","isHoliday":false,"description":""},{"date":"20260424","isHoliday":false,"description":""},{"date":"20260425","isHoliday":true,"description":""},{"date":"20260426","isHoliday":true,"description":""},{"date":"20260427","isHoliday":false,"description":""},{"date":"20260428","isHoliday":false,"description":""},{"date":"20260429","isHoliday":false,"description":""},{"date":"20260430","isHoliday":false,"description":""},{"date":"20260501","isHoliday":true,"description":"勞動節"},{"date":"20260502","isHoliday":true,"description":""},{"date":"20260503","isHoliday":true,"description":""},{"date":"20260504","isHoliday":false,"description":""},{"date":"20260505","isHoliday":false,"description":""},{"date":"20260506","isHoliday":false,"description":""},{"date":"20260507","isHoliday":false,"description":""},{"date":"20260508","isHoliday":false,"description":""},{"date":"20260509","isHoliday":true,"description":""},{"date":"20260510","isHoliday":true,"description":""},{"date":"20260511","isHoliday":false,"description":""},{"date":"20260512","isHoliday":false,"description":""},{"date":"20260513","isHoliday":false,"description":""},{"date":"20260514","isHoliday":false,"description":""},{"date":"20260515","isHoliday":false,"description":""},{"date":"20260516","isHoliday":true,"description":""},{"date":"20260517","isHoliday":true,"description":""},{"date":"20260518","isHoliday":false,"description":""},{"date":"20260519","isHoliday":false,"description":""},{"date":"20260520","isHoliday":false,"description":""},{"date":"20260521","isHoliday":false,"description":""},{"date":"20260522","isHoliday":false,"description":""},{"date":"20260523","isHoliday":true,"description":""},{"date":"20260524","isHoliday":true,"description":""},{"date":"20260525","isHoliday":false,"description":""},{"date":"20260526","isHoliday":false,"description":""},{"date":"20260527","isHoliday":false,"description":""},{"date":"20260528","isHoliday":false,"description":""},{"date":"20260529","isHoliday":false,"description":""},{"date":"20260530","isHoliday":true,"description":""},{"date":"20260531","isHoliday":true,"description":""},{"date":"20260601","isHoliday":false,"description":""},{"date":"20260602","isHoliday":false,"description":""},{"date":"20260603","isHoliday":false,"description":""},{"date":"20260604","isHoliday":false,"description":""},{"date":"20260605","isHoliday":false,"description":""},{"date":"20260606","isHoliday":true,"description":""},{"date":"20260607","isHoliday":true,"description":""},{"date":"20260608","isHoliday":false,"description":""},{"date":"20260609","isHoliday":false,"description":""},{"date":"20260610","isHoliday":false,"description":""},{"date":"20260611","isHoliday":false,"description":""},{"date":"20260612","isHoliday":false,"description":""},{"date":"20260613","isHoliday":true,"description":""},{"date":"20260614","isHoliday":true,"description":""},{"date":"20260615","isHoliday":false,"description":""},{"date":"20260616","isHoliday":false,"description":""},{"date":"20260617","isHoliday":false,"description":""},{"date":"20260618","isHoliday":false,"description":""},{"date":"20260619","isHoliday":true,"description":"端午節"},{"date":"20260620","isHoliday":true,"description":""},{"date":"20260621","isHoliday":true,"description":""},{"date":"20260622","isHoliday":false,"description":""},{"date":"20260623","isHoliday":false,"description":""},{"date":"20260624","isHoliday":false,"description":""},{"date":"20260625","isHoliday":false,"description":""},{"date":"20260626","isHoliday":false,"description":""},{"date":"20260627","isHoliday":true,"description":""},{"date":"20260628","isHoliday":true,"description":""},{"date":"20260629","isHoliday":false,"description":""},{"date":"20260630","isHoliday":false,"description":""},{"date":"20260701","isHoliday":false,"description":""},{"date":"20260702","isHoliday":false,"description":""},{"date":"20260703","isHoliday":false,"description":""},{"date":"20260704","isHoliday":true,"description":""},{"date":"20260705","isHoliday":true,"description":""},{"date":"20260706","isHoliday":false,"description":""},{"date":"20260707","isHoliday":false,"description":""},{"date":"20260708","isHoliday":false,"description":""},{"date":"20260709","isHoliday":false,"description":""},{"date":"20260710","isHoliday":false,"description":""},{"date":"20260711","isHoliday":true,"description":""},{"date":"20260712","isHoliday":true,"description":""},{"date":"20260713","isHoliday":false,"description":""},{"date":"20260714","isHoliday":false,"description":""},{"date":"20260715","isHoliday":false,"description":""},{"date":"20260716","isHoliday":false,"description":""},{"date":"20260717","isHoliday":false,"description":""},{"date":"20260718","isHoliday":true,"description":""},{"date":"20260719","isHoliday":true,"description":""},{"date":"20260720","isHoliday":false,"description":""},{"date":"20260721","isHoliday":false,"description":""},{"date":"20260722","isHoliday":false,"description":""},{"date":"20260723","isHoliday":false,"description":""},{"date":"20260724","isHoliday":false,"description":""},{"date":"20260725","isHoliday":true,"description":""},{"date":"20260726","isHoliday":true,"description":""},{"date":"20260727","isHoliday":false,"description":""},{"date":"20260728","isHoliday":false,"description":""},{"date":"20260729","isHoliday":false,"description":""},{"date":"20260730","isHoliday":false,"description":""},{"date":"20260731","isHoliday":false,"description":""},{"date":"20260801","isHoliday":true,"description":""},{"date":"20260802","isHoliday":true,"description":""},{"date":"20260803","isHoliday":false,"description":""},{"date":"20260804","isHoliday":false,"description":""},{"date":"20260805","isHoliday":false,"description":""},{"date":"20260806","isHoliday":false,"description":""},{"date":"20260807","isHoliday":false,"description":""},{"date":"20260808","isHoliday":true,"description":""},{"date":"20260809","isHoliday":true,"description":""},{"date":"20260810","isHoliday":false,"description":""},{"date":"20260811","isHoliday":false,"description":""},{"date":"20260812","isHoliday":false,"description":""},{"date":"20260813","isHoliday":false,"description":""},{"date":"20260814","isHoliday":false,"description":""},{"date":"20260815","isHoliday":true,"description":""},{"date":"20260816","isHoliday":true,"description":""},{"date":"20260817","isHoliday":false,"description":""},{"date":"20260818","isHoliday":false,"description":""},{"date":"20260819","isHoliday":false,"description":""},{"date":"20260820","isHoliday":false,"description":""},{"date":"20260821","isHoliday":false,"description":""},{"date":"20260822","isHoliday":true,"description":""},{"date":"20260823","isHoliday":true,"description":""},{"date":"20260824","isHoliday":false,"description":""},{"date":"20260825","isHoliday":false,"description":""},{"date":"20260826","isHoliday":false,"description":""},{"date":"20260827","isHoliday":false,"description":""},{"date":"20260828","isHoliday":false,"description":""},{"date":"20260829","isHoliday":true,"description":""},{"date":"20260830","isHoliday":true,"description":""},{"date":"20260831","isHoliday":false,"description":""},{"date":"20260901","isHoliday":false,"description":""},{"date":"20260902","isHoliday":false,"description":""},{"date":"20260903","isHoliday":false,"description":""},{"date":"20260904","isHoliday":false,"description":""},{"date":"20260905","isHoliday":true,"description":""},{"date":"20260906","isHoliday":true,"description":""},{"date":"20260907","isHoliday":false,"description":""},{"date":"20260908","isHoliday":false,"description":""},{"date":"20260909","isHoliday":false,"description":""},{"date":"20260910","isHoliday":false,"description":""},{"date":"20260911","isHoliday":false,"description":""},{"date":"20260912","isHoliday":true,"description":""},{"date":"20260913","isHoliday":true,"description":""},{"date":"20260914","isHoliday":false,"description":""},{"date":"20260915","isHoliday":false,"description":""},{"date":"20260916","isHoliday":false,"description":""},{"date":"20260917","isHoliday":false,"description":""},{"date":"20260918","isHoliday":false,"description":""},{"date":"20260919","isHoliday":true,"description":""},{"date":"20260920","isHoliday":true,"description":""},{"date":"20260921","isHoliday":false,"description":""},{"date":"20260922","isHoliday":false,"description":""},{"date":"20260923","isHoliday":false,"description":""},{"date":"20260924","isHoliday":false,"description":""},{"date":"20260925","isHoliday":true,"description":"中秋節"},{"date":"20260926","isHoliday":true,"description":""},{"date":"20260927","isHoliday":true,"description":""},{"date":"20260928","isHoliday":true,"description":"孔子誕辰紀念日/教師節"},{"date":"20260929","isHoliday":false,"description":""},{"date":"20260930","isHoliday":false,"description":""},{"date":"20261001","isHoliday":false,"description":""},{"date":"20261002","isHoliday":false,"description":""},{"date":"20261003","isHoliday":true,"description":""},{"date":"20261004","isHoliday":true,"description":""},{"date":"20261005","isHoliday":false,"description":""},{"date":"20261006","isHoliday":false,"description":""},{"date":"20261007","isHoliday":false,"description":""},{"date":"20261008","isHoliday":false,"description":""},{"date":"20261009","isHoliday":true,"description":"補假"},{"date":"20261010","isHoliday":true,"description":"國慶日"},{"date":"20261011","isHoliday":true,"description":""},{"date":"20261012","isHoliday":false,"description":""},{"date":"20261013","isHoliday":false,"description":""},{"date":"20261014","isHoliday":false,"description":""},{"date":"20261015","isHoliday":false,"description":""},{"date":"20261016","isHoliday":false,"description":""},{"date":"20261017","isHoliday":true,"description":""},{"date":"20261018","isHoliday":true,"description":""},{"date":"20261019","isHoliday":false,"description":""},{"date":"20261020","isHoliday":false,"description":""},{"date":"20261021","isHoliday":false,"description":""},{"date":"20261022","isHoliday":false,"description":""},{"date":"20261023","isHoliday":false,"description":""},{"date":"20261024","isHoliday":true,"description":""},{"date":"20261025","isHoliday":true,"description":"臺灣光復暨金門古寧頭大捷紀念日"},{"date":"20261026","isHoliday":true,"description":"補假"},{"date":"20261027","isHoliday":false,"description":""},{"date":"20261028","isHoliday":false,"description":""},{"date":"20261029","isHoliday":false,"description":""},{"date":"20261030","isHoliday":false,"description":""},{"date":"20261031","isHoliday":true,"description":""},{"date":"20261101","isHoliday":true,"description":""},{"date":"20261102","isHoliday":false,"description":""},{"date":"20261103","isHoliday":false,"description":""},{"date":"20261104","isHoliday":false,"description":""},{"date":"20261105","isHoliday":false,"description":""},{"date":"20261106","isHoliday":false,"description":""},{"date":"20261107","isHoliday":true,"description":""},{"date":"20261108","isHoliday":true,"description":""},{"date":"20261109","isHoliday":false,"description":""},{"date":"20261110","isHoliday":false,"description":""},{"date":"20261111","isHoliday":false,"description":""},{"date":"20261112","isHoliday":false,"description":""},{"date":"20261113","isHoliday":false,"description":""},{"date":"20261114","isHoliday":true,"description":""},{"date":"20261115","isHoliday":true,"description":""},{"date":"20261116","isHoliday":false,"description":""},{"date":"20261117","isHoliday":false,"description":""},{"date":"20261118","isHoliday":false,"description":""},{"date":"20261119","isHoliday":false,"description":""},{"date":"20261120","isHoliday":false,"description":""},{"date":"20261121","isHoliday":true,"description":""},{"date":"20261122","isHoliday":true,"description":""},{"date":"20261123","isHoliday":false,"description":""},{"date":"20261124","isHoliday":false,"description":""},{"date":"20261125","isHoliday":false,"description":""},{"date":"20261126","isHoliday":false,"description":""},{"date":"20261127","isHoliday":false,"description":""},{"date":"20261128","isHoliday":true,"description":""},{"date":"20261129","isHoliday":true,"description":""},{"date":"20261130","isHoliday":false,"description":""},{"date":"20261201","isHoliday":false,"description":""},{"date":"20261202","isHoliday":false,"description":""},{"date":"20261203","isHoliday":false,"description":""},{"date":"20261204","isHoliday":false,"description":""},{"date":"20261205","isHoliday":true,"description":""},{"date":"20261206","isHoliday":true,"description":""},{"date":"20261207","isHoliday":false,"description":""},{"date":"20261208","isHoliday":false,"description":""},{"date":"20261209","isHoliday":false,"description":""},{"date":"20261210","isHoliday":false,"description":""},{"date":"20261211","isHoliday":false,"description":""},{"date":"20261212","isHoliday":true,"description":""},{"date":"20261213","isHoliday":true,"description":""},{"date":"20261214","isHoliday":false,"description":""},{"date":"20261215","isHoliday":false,"description":""},{"date":"20261216","isHoliday":false,"description":""},{"date":"20261217","isHoliday":false,"description":""},{"date":"20261218","isHoliday":false,"description":""},{"date":"20261219","isHoliday":true,"description":""},{"date":"20261220","isHoliday":true,"description":""},{"date":"20261221","isHoliday":false,"description":""},{"date":"20261222","isHoliday":false,"description":""},{"date":"20261223","isHoliday":false,"description":""},{"date":"20261224","isHoliday":false,"description":""},{"date":"20261225","isHoliday":true,"description":"行憲紀念日"},{"date":"20261226","isHoliday":true,"description":""},{"date":"20261227","isHoliday":true,"description":""},{"date":"20261228","isHoliday":false,"description":""},{"date":"20261229","isHoliday":false,"description":""},{"date":"20261230","isHoliday":false,"description":""},{"date":"20261231","isHoliday":false,"description":""}],"2027":[{"date":"20270101","isHoliday":true,"description":"開國紀念日"},{"date":"20270102","isHoliday":true,"description":""},{"date":"20270103","isHoliday":true,"description":""},{"date":"20270104","isHoliday":false,"description":""},{"date":"20270105","isHoliday":false,"description":""},{"date":"20270106","isHoliday":false,"description":""},{"date":"20270107","isHoliday":false,"description":""},{"date":"20270108","isHoliday":false,"description":""},{"date":"20270109","isHoliday":true,"description":""},{"date":"20270110","isHoliday":true,"description":""},{"date":"20270111","isHoliday":false,"description":""},{"date":"20270112","isHoliday":false,"description":""},{"date":"20270113","isHoliday":false,"description":""},{"date":"20270114","isHoliday":false,"description":""},{"date":"20270115","isHoliday":false,"description":""},{"date":"20270116","isHoliday":true,"description":""},{"date":"20270117","isHoliday":true,"description":""},{"date":"20270118","isHoliday":false,"description":""},{"date":"20270119","isHoliday":false,"description":""},{"date":"20270120","isHoliday":false,"description":""},{"date":"20270121","isHoliday":false,"description":""},{"date":"20270122","isHoliday":false,"description":""},{"date":"20270123","isHoliday":true,"description":""},{"date":"20270124","isHoliday":true,"description":""},{"date":"20270125","isHoliday":false,"description":""},{"date":"20270126","isHoliday":false,"description":""},{"date":"20270127","isHoliday":false,"description":""},{"date":"20270128","isHoliday":false,"description":""},{"date":"20270129","isHoliday":false,"description":""},{"date":"20270130","isHoliday":true,"description":""},{"date":"20270131","isHoliday":true,"description":""},{"date":"20270201","isHoliday":false,"description":""},{"date":"20270202","isHoliday":false,"description":""},{"date":"20270203","isHoliday":false,"description":""},{"date":"20270204","isHoliday":true,"description":"小年夜"},{"date":"20270205","isHoliday":true,"description":"農曆除夕"},{"date":"20270206","isHoliday":true,"description":"春節"},{"date":"20270207","isHoliday":true,"description":"春節"},{"date":"20270208","isHoliday":true,"description":"春節"},{"date":"20270209","isHoliday":true,"description":"補假"},{"date":"20270210","isHoliday":true,"description":"補假"},{"date":"20270211","isHoliday":false,"description":""},{"date":"20270212","isHoliday":false,"description":""},{"date":"20270213","isHoliday":true,"description":""},{"date":"20270214","isHoliday":true,"description":""},{"date":"20270215","isHoliday":false,"description":""},{"date":"20270216","isHoliday":false,"description":""},{"date":"20270217","isHoliday":false,"description":""},{"date":"20270218","isHoliday":false,"description":""},{"date":"20270219","isHoliday":false,"description":""},{"date":"20270220","isHoliday":true,"description":""},{"date":"20270221","isHoliday":true,"description":""},{"date":"20270222","isHoliday":false,"description":""},{"date":"20270223","isHoliday":false,"description":""},{"date":"20270224","isHoliday":false,"description":""},{"date":"20270225","isHoliday":false,"description":""},{"date":"20270226","isHoliday":false,"description":""},{"date":"20270227","isHoliday":true,"description":""},{"date":"20270228","isHoliday":true,"description":"和平紀念日"},{"date":"20270301","isHoliday":true,"description":"補假"},{"date":"20270302","isHoliday":false,"description":""},{"date":"20270303","isHoliday":false,"description":""},{"date":"20270304","isHoliday":false,"description":""},{"date":"20270305","isHoliday":false,"description":""},{"date":"20270306","isHoliday":true,"description":""},{"date":"20270307","isHoliday":true,"description":""},{"date":"20270308","isHoliday":false,"description":""},{"date":"20270309","isHoliday":false,"description":""},{"date":"20270310","isHoliday":false,"description":""},{"date":"20270311","isHoliday":false,"description":""},{"date":"20270312","isHoliday":false,"description":""},{"date":"20270313","isHoliday":true,"description":""},{"date":"20270314","isHoliday":true,"description":""},{"date":"20270315","isHoliday":false,"description":""},{"date":"20270316","isHoliday":false,"description":""},{"date":"20270317","isHoliday":false,"description":""},{"date":"20270318","isHoliday":false,"description":""},{"date":"20270319","isHoliday":false,"description":""},{"date":"20270320","isHoliday":true,"description":""},{"date":"20270321","isHoliday":true,"description":""},{"date":"20270322","isHoliday":false,"description":""},{"date":"20270323","isHoliday":false,"description":""},{"date":"20270324","isHoliday":false,"description":""},{"date":"20270325","isHoliday":false,"description":""},{"date":"20270326","isHoliday":false,"description":""},{"date":"20270327","isHoliday":true,"description":""},{"date":"20270328","isHoliday":true,"description":""},{"date":"20270329","isHoliday":false,"description":""},{"date":"20270330","isHoliday":false,"description":""},{"date":"20270331","isHoliday":false,"description":""},{"date":"20270401","isHoliday":false,"description":""},{"date":"20270402","isHoliday":false,"description":""},{"date":"20270403","isHoliday":true,"description":""},{"date":"20270404","isHoliday":true,"description":"兒童節"},{"date":"20270405","isHoliday":true,"description":"清明節"},{"date":"20270406","isHoliday":true,"description":"補假"},{"date":"20270407","isHoliday":false,"description":""},{"date":"20270408","isHoliday":false,"description":""},{"date":"20270409","isHoliday":false,"description":""},{"date":"20270410","isHoliday":true,"description":""},{"date":"20270411","isHoliday":true,"description":""},{"date":"20270412","isHoliday":false,"description":""},{"date":"20270413","isHoliday":false,"description":""},{"date":"20270414","isHoliday":false,"description":""},{"date":"20270415","isHoliday":false,"description":""},{"date":"20270416","isHoliday":false,"description":""},{"date":"20270417","isHoliday":true,"description":""},{"date":"20270418","isHoliday":true,"description":""},{"date":"20270419","isHoliday":false,"description":""},{"date":"20270420","isHoliday":false,"description":""},{"date":"20270421","isHoliday":false,"description":""},{"date":"20270422","isHoliday":false,"description":""},{"date":"20270423","isHoliday":false,"description":""},{"date":"20270424","isHoliday":true,"description":""},{"date":"20270425","isHoliday":true,"description":""},{"date":"20270426","isHoliday":false,"description":""},{"date":"20270427","isHoliday":false,"description":""},{"date":"20270428","isHoliday":false,"description":""},{"date":"20270429","isHoliday":false,"description":""},{"date":"20270430","isHoliday":true,"description":"補假"},{"date":"20270501","isHoliday":true,"description":"勞動節"},{"date":"20270502","isHoliday":true,"description":""},{"date":"20270503","isHoliday":false,"description":""},{"date":"20270504","isHoliday":false,"description":""},{"date":"20270505","isHoliday":false,"description":""},{"date":"20270506","isHoliday":false,"description":""},{"date":"20270507","isHoliday":false,"description":""},{"date":"20270508","isHoliday":true,"description":""},{"date":"20270509","isHoliday":true,"description":""},{"date":"20270510","isHoliday":false,"description":""},{"date":"20270511","isHoliday":false,"description":""},{"date":"20270512","isHoliday":false,"description":""},{"date":"20270513","isHoliday":false,"description":""},{"date":"20270514","isHoliday":false,"description":""},{"date":"20270515","isHoliday":true,"description":""},{"date":"20270516","isHoliday":true,"description":""},{"date":"20270517","isHoliday":false,"description":""},{"date":"20270518","isHoliday":false,"description":""},{"date":"20270519","isHoliday":false,"description":""},{"date":"20270520","isHoliday":false,"description":""},{"date":"20270521","isHoliday":false,"description":""},{"date":"20270522","isHoliday":true,"description":""},{"date":"20270523","isHoliday":true,"description":""},{"date":"20270524","isHoliday":false,"description":""},{"date":"20270525","isHoliday":false,"description":""},{"date":"20270526","isHoliday":false,"description":""},{"date":"20270527","isHoliday":false,"description":""},{"date":"20270528","isHoliday":false,"description":""},{"date":"20270529","isHoliday":true,"description":""},{"date":"20270530","isHoliday":true,"description":""},{"date":"20270531","isHoliday":false,"description":""},{"date":"20270601","isHoliday":false,"description":""},{"date":"20270602","isHoliday":false,"description":""},{"date":"20270603","isHoliday":false,"description":""},{"date":"20270604","isHoliday":false,"description":""},{"date":"20270605","isHoliday":true,"description":""},{"date":"20270606","isHoliday":true,"description":""},{"date":"20270607","isHoliday":false,"description":""},{"date":"20270608","isHoliday":false,"description":""},{"date":"20270609","isHoliday":true,"description":"端午節"},{"date":"20270610","isHoliday":false,"description":""},{"date":"20270611","isHoliday":false,"description":""},{"date":"20270612","isHoliday":true,"description":""},{"date":"20270613","isHoliday":true,"description":""},{"date":"20270614","isHoliday":false,"description":""},{"date":"20270615","isHoliday":false,"description":""},{"date":"20270616","isHoliday":false,"description":""},{"date":"20270617","isHoliday":false,"description":""},{"date":"20270618","isHoliday":false,"description":""},{"date":"20270619","isHoliday":true,"description":""},{"date":"20270620","isHoliday":true,"description":""},{"date":"20270621","isHoliday":false,"description":""},{"date":"20270622","isHoliday":false,"description":""},{"date":"20270623","isHoliday":false,"description":""},{"date":"20270624","isHoliday":false,"description":""},{"date":"20270625","isHoliday":false,"description":""},{"date":"20270626","isHoliday":true,"description":""},{"date":"20270627","isHoliday":true,"description":""},{"date":"20270628","isHoliday":false,"description":""},{"date":"20270629","isHoliday":false,"description":""},{"date":"20270630","isHoliday":false,"description":""},{"date":"20270701","isHoliday":false,"description":""},{"date":"20270702","isHoliday":false,"description":""},{"date":"20270703","isHoliday":true,"description":""},{"date":"20270704","isHoliday":true,"description":""},{"date":"20270705","isHoliday":false,"description":""},{"date":"20270706","isHoliday":false,"description":""},{"date":"20270707","isHoliday":false,"description":""},{"date":"20270708","isHoliday":false,"description":""},{"date":"20270709","isHoliday":false,"description":""},{"date":"20270710","isHoliday":true,"description":""},{"date":"20270711","isHoliday":true,"description":""},{"date":"20270712","isHoliday":false,"description":""},{"date":"20270713","isHoliday":false,"description":""},{"date":"20270714","isHoliday":false,"description":""},{"date":"20270715","isHoliday":false,"description":""},{"date":"20270716","isHoliday":false,"description":""},{"date":"20270717","isHoliday":true,"description":""},{"date":"20270718","isHoliday":true,"description":""},{"date":"20270719","isHoliday":false,"description":""},{"date":"20270720","isHoliday":false,"description":""},{"date":"20270721","isHoliday":false,"description":""},{"date":"20270722","isHoliday":false,"description":""},{"date":"20270723","isHoliday":false,"description":""},{"date":"20270724","isHoliday":true,"description":""},{"date":"20270725","isHoliday":true,"description":""},{"date":"20270726","isHoliday":false,"description":""},{"date":"20270727","isHoliday":false,"description":""},{"date":"20270728","isHoliday":false,"description":""},{"date":"20270729","isHoliday":false,"description":""},{"date":"20270730","isHoliday":false,"description":""},{"date":"20270731","isHoliday":true,"description":""},{"date":"20270801","isHoliday":true,"description":""},{"date":"20270802","isHoliday":false,"description":""},{"date":"20270803","isHoliday":false,"description":""},{"date":"20270804","isHoliday":false,"description":""},{"date":"20270805","isHoliday":false,"description":""},{"date":"20270806","isHoliday":false,"description":""},{"date":"20270807","isHoliday":true,"description":""},{"date":"20270808","isHoliday":true,"description":""},{"date":"20270809","isHoliday":false,"description":""},{"date":"20270810","isHoliday":false,"description":""},{"date":"20270811","isHoliday":false,"description":""},{"date":"20270812","isHoliday":false,"description":""},{"date":"20270813","isHoliday":false,"description":""},{"date":"20270814","isHoliday":true,"description":""},{"date":"20270815","isHoliday":true,"description":""},{"date":"20270816","isHoliday":false,"description":""},{"date":"20270817","isHoliday":false,"description":""},{"date":"20270818","isHoliday":false,"description":""},{"date":"20270819","isHoliday":false,"description":""},{"date":"20270820","isHoliday":false,"description":""},{"date":"20270821","isHoliday":true,"description":""},{"date":"20270822","isHoliday":true,"description":""},{"date":"20270823","isHoliday":false,"description":""},{"date":"20270824","isHoliday":false,"description":""},{"date":"20270825","isHoliday":false,"description":""},{"date":"20270826","isHoliday":false,"description":""},{"date":"20270827","isHoliday":false,"description":""},{"date":"20270828","isHoliday":true,"description":""},{"date":"20270829","isHoliday":true,"description":""},{"date":"20270830","isHoliday":false,"description":""},{"date":"20270831","isHoliday":false,"description":""},{"date":"20270901","isHoliday":false,"description":""},{"date":"20270902","isHoliday":false,"description":""},{"date":"20270903","isHoliday":false,"description":""},{"date":"20270904","isHoliday":true,"description":""},{"date":"20270905","isHoliday":true,"description":""},{"date":"20270906","isHoliday":false,"description":""},{"date":"20270907","isHoliday":false,"description":""},{"date":"20270908","isHoliday":false,"description":""},{"date":"20270909","isHoliday":false,"description":""},{"date":"20270910","isHoliday":false,"description":""},{"date":"20270911","isHoliday":true,"description":""},{"date":"20270912","isHoliday":true,"description":""},{"date":"20270913","isHoliday":false,"description":""},{"date":"20270914","isHoliday":false,"description":""},{"date":"20270915","isHoliday":true,"description":"中秋節"},{"date":"20270916","isHoliday":false,"description":""},{"date":"20270917","isHoliday":false,"description":""},{"date":"20270918","isHoliday":true,"description":""},{"date":"20270919","isHoliday":true,"description":""},{"date":"20270920","isHoliday":false,"description":""},{"date":"20270921","isHoliday":false,"description":""},{"date":"20270922","isHoliday":false,"description":""},{"date":"20270923","isHoliday":false,"description":""},{"date":"20270924","isHoliday":false,"description":""},{"date":"20270925","isHoliday":true,"description":""},{"date":"20270926","isHoliday":true,"description":""},{"date":"20270927","isHoliday":false,"description":""},{"date":"20270928","isHoliday":true,"description":"孔子誕辰紀念日/教師節"},{"date":"20270929","isHoliday":false,"description":""},{"date":"20270930","isHoliday":false,"description":""},{"date":"20271001","isHoliday":false,"description":""},{"date":"20271002","isHoliday":true,"description":""},{"date":"20271003","isHoliday":true,"description":""},{"date":"20271004","isHoliday":false,"description":""},{"date":"20271005","isHoliday":false,"description":""},{"date":"20271006","isHoliday":false,"description":""},{"date":"20271007","isHoliday":false,"description":""},{"date":"20271008","isHoliday":false,"description":""},{"date":"20271009","isHoliday":true,"description":""},{"date":"20271010","isHoliday":true,"description":"國慶日"},{"date":"20271011","isHoliday":true,"description":"補假"},{"date":"20271012","isHoliday":false,"description":""},{"date":"20271013","isHoliday":false,"description":""},{"date":"20271014","isHoliday":false,"description":""},{"date":"20271015","isHoliday":false,"description":""},{"date":"20271016","isHoliday":true,"description":""},{"date":"20271017","isHoliday":true,"description":""},{"date":"20271018","isHoliday":false,"description":""},{"date":"20271019","isHoliday":false,"description":""},{"date":"20271020","isHoliday":false,"description":""},{"date":"20271021","isHoliday":false,"description":""},{"date":"20271022","isHoliday":false,"description":""},{"date":"20271023","isHoliday":true,"description":""},{"date":"20271024","isHoliday":true,"description":""},{"date":"20271025","isHoliday":true,"description":"臺灣光復暨金門古寧頭大捷紀念日"},{"date":"20271026","isHoliday":false,"description":""},{"date":"20271027","isHoliday":false,"description":""},{"date":"20271028","isHoliday":false,"description":""},{"date":"20271029","isHoliday":false,"description":""},{"date":"20271030","isHoliday":true,"description":""},{"date":"20271031","isHoliday":true,"description":""},{"date":"20271101","isHoliday":false,"description":""},{"date":"20271102","isHoliday":false,"description":""},{"date":"20271103","isHoliday":false,"description":""},{"date":"20271104","isHoliday":false,"description":""},{"date":"20271105","isHoliday":false,"description":""},{"date":"20271106","isHoliday":true,"description":""},{"date":"20271107","isHoliday":true,"description":""},{"date":"20271108","isHoliday":false,"description":""},{"date":"20271109","isHoliday":false,"description":""},{"date":"20271110","isHoliday":false,"description":""},{"date":"20271111","isHoliday":false,"description":""},{"date":"20271112","isHoliday":false,"description":""},{"date":"20271113","isHoliday":true,"description":""},{"date":"20271114","isHoliday":true,"description":""},{"date":"20271115","isHoliday":false,"description":""},{"date":"20271116","isHoliday":false,"description":""},{"date":"20271117","isHoliday":false,"description":""},{"date":"20271118","isHoliday":false,"description":""},{"date":"20271119","isHoliday":false,"description":""},{"date":"20271120","isHoliday":true,"description":""},{"date":"20271121","isHoliday":true,"description":""},{"date":"20271122","isHoliday":false,"description":""},{"date":"20271123","isHoliday":false,"description":""},{"date":"20271124","isHoliday":false,"description":""},{"date":"20271125","isHoliday":false,"description":""},{"date":"20271126","isHoliday":false,"description":""},{"date":"20271127","isHoliday":true,"description":""},{"date":"20271128","isHoliday":true,"description":""},{"date":"20271129","isHoliday":false,"description":""},{"date":"20271130","isHoliday":false,"description":""},{"date":"20271201","isHoliday":false,"description":""},{"date":"20271202","isHoliday":false,"description":""},{"date":"20271203","isHoliday":false,"description":""},{"date":"20271204","isHoliday":true,"description":""},{"date":"20271205","isHoliday":true,"description":""},{"date":"20271206","isHoliday":false,"description":""},{"date":"20271207","isHoliday":false,"description":""},{"date":"20271208","isHoliday":false,"description":""},{"date":"20271209","isHoliday":false,"description":""},{"date":"20271210","isHoliday":false,"description":""},{"date":"20271211","isHoliday":true,"description":""},{"date":"20271212","isHoliday":true,"description":""},{"date":"20271213","isHoliday":false,"description":""},{"date":"20271214","isHoliday":false,"description":""},{"date":"20271215","isHoliday":false,"description":""},{"date":"20271216","isHoliday":false,"description":""},{"date":"20271217","isHoliday":false,"description":""},{"date":"20271218","isHoliday":true,"description":""},{"date":"20271219","isHoliday":true,"description":""},{"date":"20271220","isHoliday":false,"description":""},{"date":"20271221","isHoliday":false,"description":""},{"date":"20271222","isHoliday":false,"description":""},{"date":"20271223","isHoliday":false,"description":""},{"date":"20271224","isHoliday":true,"description":"補假"},{"date":"20271225","isHoliday":true,"description":"行憲紀念日"},{"date":"20271226","isHoliday":true,"description":""},{"date":"20271227","isHoliday":false,"description":""},{"date":"20271228","isHoliday":false,"description":""},{"date":"20271229","isHoliday":false,"description":""},{"date":"20271230","isHoliday":false,"description":""},{"date":"20271231","isHoliday":true,"description":"補假"}]};
+const holidayYears = new Map();
+const holidayRequests = new Map();
+
+function normalizeHolidayRows(rows, year){
+  if(!Array.isArray(rows)) throw new Error("假日資料格式錯誤");
+  const result = new Map();
+  for(const row of rows){
+    const raw = String(row.date || "").replace(/-/g, "");
+    if(!/^\d{8}$/.test(raw) || Number(raw.slice(0,4)) !== year || typeof row.isHoliday !== "boolean") continue;
+    result.set(
+      raw.slice(0,4) + "-" + raw.slice(4,6) + "-" + raw.slice(6,8),
+      { isHoliday: row.isHoliday, description: String(row.description || "") }
+    );
+  }
+  const expected = (new Date(year, 1, 29).getMonth() === 1) ? 366 : 365;
+  if(result.size !== expected) throw new Error("該年度假日資料尚未完整");
+  return result;
+}
+for(const [year, rows] of Object.entries(holidaySeed)){
+  try{ holidayYears.set(Number(year), normalizeHolidayRows(rows, Number(year))); }
+  catch(e){}
+}
+
+function ensureHolidayYear(year){
+  if(holidayYears.has(year)) return Promise.resolve(true);
+  if(holidayRequests.has(year)) return holidayRequests.get(year);
+  try{
+    const cache = JSON.parse(localStorage.getItem("weeklyworklog-holidays-" + year) || "null");
+    if(cache){
+      holidayYears.set(year, normalizeHolidayRows(cache, year));
+      return Promise.resolve(true);
+    }
+  }catch(e){}
+  const promise = (async () => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    try{
+      const response = await fetch(HOLIDAY_CDN + "/" + year + ".json", { signal: controller.signal });
+      if(!response.ok) throw new Error("年度未提供");
+      const rows = await response.json();
+      holidayYears.set(year, normalizeHolidayRows(rows, year));
+      try{ localStorage.setItem("weeklyworklog-holidays-" + year, JSON.stringify(rows)); }catch(e){}
+      return true;
+    }catch(e){
+      return false;
+    }finally{
+      clearTimeout(timer);
+    }
+  })();
+  holidayRequests.set(year, promise);
+  return promise;
+}
+
+function escapeHtml(s){
+  return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
+}
+
+function dayInfo(date){
+  const row = holidayYears.get(date.getFullYear())?.get(toISO(date));
+  const weekend = date.getDay() === 0 || date.getDay() === 6;
+  const makeup = !!row && !row.isHoliday && (weekend || /補班|補行上班|調整上班/.test(row.description));
+  const off = makeup ? false : (row?.isHoliday ?? weekend);
+  return {
+    off,
+    makeup,
+    known: !!row,
+    label: makeup ? (row.description || "補班日") : (row?.description || ""),
+    color: makeup ? "#206fc1" : off ? "#cf3f4b" : "#426482"
+  };
+}
+
+let holidayRenderToken = 0;
+function refreshHolidayStatus(years){
+  const el = $("holiday-status");
+  if(!el) return;
+  const token = ++holidayRenderToken;
+  const missing = years.filter(year => !holidayYears.has(year));
+  el.textContent = missing.length ? "正在載入假日資料…" : "假日資料：taiwan-holidays";
+  if(!missing.length) return;
+  Promise.all(years.map(ensureHolidayYear)).then(() => {
+    if(token !== holidayRenderToken) return;
+    const unavailable = years.filter(year => !holidayYears.has(year));
+    renderCalendar(false);
+    el.textContent = unavailable.length
+      ? unavailable.join("、") + " 年假日資料未取得，該年度暫僅標示六日；補班與國定假日待確認。"
+      : "假日資料：taiwan-holidays";
+  });
+}
+
 const today=new Date();
 const todayISO=toISO(today);
 const currentFriday=fridayOf(today);
@@ -622,7 +724,7 @@ function chipsFor(d){
   ];
 }
 
-function renderCalendar(){
+function renderCalendar(loadHolidays=true){
   const y=viewMonth.getFullYear(), m=viewMonth.getMonth();
   $("month-heading").textContent=y+"年"+(m+1)+"月";
   const first=new Date(y,m,1);
@@ -634,22 +736,31 @@ function renderCalendar(){
     const d=addDays(start,i);
     const iso=toISO(d);
     const friISO=toISO(fridayOf(d));
+    const info=dayInfo(d);
     const classes=["day"];
     if(d.getMonth()!==m) classes.push("outside");
-    if(isWeekend(d)) classes.push("weekend");
+    if(info.makeup) classes.push("makeup");
+    else if(info.off) classes.push("holiday");
     if(iso===todayISO) classes.push("today");
     if(friISO===selectedFriISO) classes.push("in-week");
     if(iso===selectedISO) classes.push("selected");
     if(hasLog(friISO) && d.getDay()===5) classes.push("has-log");
     const mark=(hasLog(friISO) && d.getDay()===5)?'<span class="mark">週誌</span>':'';
+    const nameLabel=info.makeup?"補班":info.label;
+    const name=nameLabel?`<span class="holiday-name">${escapeHtml(nameLabel)}</span>`:"";
     const chips=chipsFor(d).slice(0,4).map(c=>`<span class="chip ${c.cls}">${c.text}</span>`).join("");
     html+=`<button type="button" class="${classes.join(" ")}" data-date="${iso}" aria-pressed="${iso===selectedISO}">
       <span class="day-head"><span class="num">${d.getDate()}</span>${mark}</span>
+      ${name}
       <span class="chips">${chips}</span>
     </button>`;
   }
   $("calendar").innerHTML=html;
   renderDayPanel();
+  if(loadHolidays){
+    const last=addDays(start,41);
+    refreshHolidayStatus([...new Set([start.getFullYear(), y, last.getFullYear()])]);
+  }
 }
 
 function dayTasks(d){
@@ -664,13 +775,25 @@ function renderDayPanel(){
   const logged=hasLog(friISO);
   const emptyNote=LOGS[friISO] && LOGS[friISO].empty ? LOGS[friISO].note : (logged?"":"這週還沒有紀錄。");
   const tasks=dayTasks(d).map(t=>`<li class="${t.cls||""}"><div class="meta"><span class="time">${t.time}</span><span class="badge badge-schedule">當日排程</span></div><div>${t.text}</div></li>`).join("");
+  const info=dayInfo(d);
+  let flag="";
+  if(info.makeup){
+    const extra=info.label && info.label!=="補班日"?"（"+escapeHtml(info.label)+"）":"";
+    flag=`<p class="day-flag makeup">這天是補班日${extra}。</p>`;
+  }else if(info.off){
+    const extra=info.label?"（"+escapeHtml(info.label)+"）":"（週六／週日）";
+    flag=`<p class="day-flag holiday">這天是放假日${extra}。</p>`;
+  }else{
+    flag=`<p class="day-flag">這天要上班。</p>`;
+  }
   $("day-panel").innerHTML=`
     <h3>${fmtLong(d)}</h3>
+    ${flag}
     <p class="cal-tip">${d.getDay()===5?"這天是週五，":"這一週的週五是 "+fmtLong(fri)+"。"} ${
       logged?"這週已有週誌紀錄。":emptyNote
     } 下列是這天的固定排程，不是完成紀錄。</p>
     <div class="panel-actions">
-      <button type="button" class="btn primary" id="goto-log">${logged?"查看本週日誌":"查看本週日誌（尚無紀錄也可開）"}</button>
+      <button type="button" class="btn primary" id="goto-log">${logged?"查看本週週誌":"查看本週週誌（尚無紀錄也可開）"}</button>
     </div>
     <ul>${tasks}</ul>
   `;

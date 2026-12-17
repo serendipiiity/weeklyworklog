@@ -1616,8 +1616,7 @@ function renderReceipt(iso, newestISO){
   return `<button type="button" class="receipt${isCurrent?" current":""}" data-week="${iso}" aria-label="開啟 ${dateTxt} 週誌">
     <span class="r-tags">${isNewest?'<span class="r-tag new">最新</span>':""}${isCurrent?'<span class="r-tag cur">目前檢視</span>':""}</span>
     <span class="r-stars" aria-hidden="true">${RECEIPT_STARS}</span>
-    <span class="r-title">秀娟ㄟBOT助理工作紀錄</span>
-    <span class="r-pill-wrap"><span class="r-pill">週誌明細</span></span>
+    <span class="r-title">週誌明細</span>
     <span class="r-stars" aria-hidden="true">${RECEIPT_STARS}</span>
     <span class="r-date">${dateTxt}</span>
     <span class="r-range">${esc(range)}</span>

@@ -81,6 +81,22 @@ select.week-select{
 .empty-card p{margin:0;color:var(--muted);max-width:36em;margin-inline:auto}
 
 .section{margin:0 0 28px}
+.side-switch{
+  display:flex;align-items:center;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;margin:0 0 14px;
+}
+.side-toggle{
+  display:inline-flex;background:#e7f2fc;border:1px solid var(--line-2);border-radius:12px;padding:3px;gap:3px;
+}
+.side-toggle button{
+  border:0;background:transparent;color:var(--accent-dark);font-weight:700;font-size:16px;
+  min-height:40px;min-width:96px;padding:6px 22px;border-radius:9px;
+}
+.side-toggle button:hover{background:#f3f9ff}
+.side-toggle button[aria-pressed="true"]{
+  background:var(--primary);color:#fff;box-shadow:0 1px 4px #285b8c33;
+}
+.side-toggle button[aria-pressed="true"]:hover{background:var(--accent-dark)}
+.side-switch .side-caption{color:var(--muted);font-size:13px;margin-left:auto;text-align:right}
 .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 12px}
 .section-head h3{margin:0;font-size:20px}
 .section-head span{color:var(--muted);font-size:13px}
@@ -188,6 +204,8 @@ select.week-select{
   main{padding:22px 14px 56px}
 }
 @media(max-width:600px){
+  .side-switch .side-caption{margin-left:0;text-align:left;width:100%}
+  .side-toggle button{min-width:88px;padding:6px 18px}
   .site-nav{padding:14px}
   .cal-tip{display:block}
   .day{min-height:108px;padding:6px}
@@ -1041,6 +1059,20 @@ function renderNewBots(list){
     <li><span class="badge badge-new">當周新增</span><strong>${escapeHtml(b.name||"")}</strong>${b.text?" "+escapeHtml(b.text):""}</li>`).join("")}</ul>`;
 }
 
+let logSide="shopee"; // 週誌目前顯示的分頁："shopee" 或 "xiangyi"，切換週次時保留
+
+function renderSideSwitch(){
+  const btn=(side,label)=>`<button type="button" role="tab" id="side-${side}" data-side="${side}" aria-controls="side-panel" aria-selected="${logSide===side}" aria-pressed="${logSide===side}">${label}</button>`;
+  return `
+    <div class="side-switch">
+      <div class="side-toggle" role="tablist" aria-label="蝦皮與香藝切換">
+        ${btn("shopee","蝦皮")}
+        ${btn("xiangyi","香藝")}
+      </div>
+      <span class="side-caption">有固定排程的助理，以及本週有回報的臨時工作</span>
+    </div>`;
+}
+
 function renderGroup(title, countText, group){
   const cards=(group.scheduled||[]).map(bot=>`
     <article class="card">
@@ -1054,8 +1086,7 @@ function renderGroup(title, countText, group){
     </article>`).join("");
   const idle=(group.idle||[]).map(n=>`<span>${n}</span>`).join("");
   return `
-    <section class="section">
-      <div class="section-head"><h3>${title}</h3><span>${countText}</span></div>
+    <section class="section" id="side-panel" role="tabpanel" aria-labelledby="side-${logSide}" aria-label="${title}">
       <div class="cards">${cards}</div>
       <div class="ondemand">
         <h4>有需要才用</h4>
@@ -1087,10 +1118,24 @@ function renderLog(){
   const note=hasIntro?`<div class="week-note"><strong>本週說明</strong>${renderNewBots(data.newBots)}${data.note||""}${
     data.highlights?`<ul>${data.highlights.map(h=>"<li>"+h+"</li>").join("")}</ul>`:""
   }</div>`:"";
+  const empty={scheduled:[],onDemand:[],idle:[]};
   box.innerHTML=note
-    + renderGroup("蝦皮", "有固定排程的助理，以及本週有回報的臨時工作", data.shopee||{scheduled:[],onDemand:[],idle:[]})
-    + renderGroup("香藝", "有固定排程的助理，以及本週有回報的臨時工作", data.xiangyi||{scheduled:[],onDemand:[],idle:[]});
+    + renderSideSwitch()
+    + (logSide==="xiangyi"
+        ? renderGroup("香藝", "", data.xiangyi||empty)
+        : renderGroup("蝦皮", "", data.shopee||empty));
 }
+
+$("log-content").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-side]");
+  if(!b) return;
+  const side=b.dataset.side;
+  if(side===logSide) return;
+  logSide=side;
+  renderLog();
+  const again=$("side-"+side);
+  if(again) again.focus({preventScroll:true});
+});
 
 function chipsFor(d){
   const base=isWeekend(d)?DAILY_CHIPS.weekend:DAILY_CHIPS.weekday;

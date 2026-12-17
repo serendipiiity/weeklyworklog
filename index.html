@@ -211,10 +211,101 @@ select.week-select{
   .day{min-height:108px;padding:6px}
   .chip{font-size:10px;padding:4px}
 }
+
+/* ===== 圖表版新增樣式 ===== */
+.week-flag{display:inline-block;margin-left:10px;vertical-align:middle;background:#fff3d6;color:#8a5a12;border:1px solid #f1d48a;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:700}
+.side-switch .side-caption{font-size:13px}
+
+.kpi-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px 10px;box-shadow:var(--shadow);min-width:0;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--kc,var(--primary))}
+.kpi .k-label{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+.kpi .k-value{font-size:26px;font-weight:800;line-height:1.2;margin-top:2px;color:var(--ink);display:flex;align-items:baseline;gap:4px;flex-wrap:wrap}
+.kpi .k-value small{font-size:13px;font-weight:700;color:var(--muted)}
+.kpi .k-value.text{font-size:19px;line-height:1.35;padding:3px 0}
+.kpi .k-sub{font-size:12px;color:#4a6780;margin-top:4px;line-height:1.45}
+.kpi .k-sub b{color:var(--ink)}
+.mini-bars{display:flex;align-items:flex-end;gap:4px;height:30px;margin-top:6px}
+.mini-bars i{flex:1;background:#bcd8f1;border-radius:3px 3px 0 0;min-height:2px;display:block}
+.mini-bars i.top{background:var(--primary)}
+.mini-bars.none{align-items:center;color:#9aabbb;font-size:11px;height:22px}
+
+.hl-row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;align-items:stretch}
+.hl-title{font-size:12px;font-weight:800;color:var(--muted);align-self:center;margin-right:2px}
+.hl-chip{display:inline-flex;align-items:center;gap:7px;border:1px solid #cfe1f2;background:#fff;border-radius:999px;padding:5px 12px 5px 6px;font-size:13px;color:#244d70;max-width:100%;text-align:left;line-height:1.4}
+.hl-chip:hover{background:#f3f9ff;border-color:#9cc2e4}
+.hl-chip .d{background:#e7f2fc;color:var(--accent-dark);border-radius:999px;font-size:11px;font-weight:800;padding:1px 8px;white-space:nowrap}
+.hl-chip .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34em}
+.hl-chip[aria-expanded="true"]{background:#eaf4fd;border-color:var(--accent)}
+.hl-chip[aria-expanded="true"] .t{white-space:normal}
+.hl-detail{flex-basis:100%;background:#fff;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:10px 12px;font-size:13px;color:#35536f}
+.hl-detail b{color:var(--ink)}
+
+.chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 12px;box-shadow:var(--shadow);min-width:0}
+.panel-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 6px;flex-wrap:wrap}
+.panel-head h3{margin:0;font-size:16px}
+.panel-head .ph-sub{font-size:12px;color:var(--muted)}
+.panel svg{display:block;width:100%;height:auto;overflow:visible}
+.panel svg text{font-family:inherit}
+.chart-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}
+.chart-legend i{display:inline-block;width:14px;height:10px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.chart-legend i.avg{height:0;border-top:2px dashed #e08a2e;border-radius:0;vertical-align:3px}
+.callouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:10px}
+.callout{border:1px solid #e3d3f3;background:#faf6ff;border-radius:10px;padding:8px 10px;font-size:12px;color:#4a3a66;line-height:1.45;min-width:0}
+.callout.amber{border-color:#f1dcb0;background:#fffaf0;color:#6b4a12}
+.callout.green{border-color:#c6e6d3;background:#f3fbf6;color:#1f5a3b}
+.callout.blue{border-color:#cfe1f2;background:#f4f9fe;color:#244d70}
+.callout b{display:block;font-size:12px;margin-bottom:2px}
+.callout .big{font-size:18px;font-weight:800;color:inherit}
+.tip-target{cursor:default}
+.tip-target:hover,.tip-target:focus{filter:brightness(1.06)}
+#chart-tip{position:fixed;z-index:50;pointer-events:none;background:#1f3348;color:#fff;font-size:12px;line-height:1.5;padding:7px 10px;border-radius:8px;box-shadow:0 6px 18px #0003;max-width:320px;white-space:pre-line}
+.svg-empty{fill:#8aa0b3;font-size:13px}
+
+.matrix-panel{margin:0 0 16px}
+.mx-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:0 0 8px}
+.mx-legend .p{display:inline-block;border-radius:999px;padding:0 8px;font-weight:700;font-size:11px;background:#e3f0fb;color:#1f5f99;border:1px solid #bcd8f1}
+.matrix-wrap{overflow-x:auto}
+table.matrix{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;min-width:640px}
+table.matrix th{font-size:12px;color:var(--muted);font-weight:700;padding:6px 6px;border-bottom:1px solid var(--line);text-align:center}
+table.matrix th.bot{text-align:left;padding-left:8px}
+table.matrix td{padding:5px 6px;border-bottom:1px solid #e8f0f8;text-align:center;vertical-align:middle}
+table.matrix tr.group td{background:#f4f8fc;color:#4a6780;font-weight:800;font-size:12px;text-align:left;padding:5px 8px}
+table.matrix tr.bot-row{cursor:pointer}
+table.matrix tr.bot-row:hover td{background:#f6fafe}
+table.matrix tr.bot-row.open td{background:#eef6fd}
+table.matrix td.name{text-align:left;font-weight:700;color:var(--ink);white-space:nowrap;padding-left:8px}
+table.matrix td.name .caret{display:inline-block;width:14px;color:#7d97ad;transition:transform .15s}
+table.matrix tr.open td.name .caret{transform:rotate(90deg)}
+.mb{display:inline-block;min-width:46px;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700;line-height:1.5;white-space:nowrap}
+.mb.r{background:#e3f0fb;color:#1f5f99;border:1px solid #bcd8f1}
+.mb.r.g{background:#e6f6ee;color:#1f7a4d;border-color:#bfe3cf}
+.mb.s{background:transparent;color:#9aabbb;border:1px dashed #c9d7e4;font-weight:600}
+.mb.w{background:#fff6e5;color:#8a5a12;border:1px solid #f1dcb0}
+.mb.n{color:#c3cfda;font-weight:400;min-width:0}
+tr.drawer td{padding:0;background:#fbfdff;text-align:left}
+tr.drawer .drawer-inner{padding:10px 14px 12px 30px;border-bottom:1px solid #e8f0f8;animation:drawerIn .18s ease-out}
+@keyframes drawerIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.drawer-inner ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.drawer-inner li{border:1px solid #d5e3f0;border-left:3px solid var(--accent);border-radius:8px;background:#fff;padding:7px 10px;font-size:13px;color:#244d70;line-height:1.6}
+.drawer-inner li.sched{border-left-color:#b7c7d6;background:#f8fafc;color:#52697d}
+.drawer-inner .meta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:2px}
+.drawer-inner .time{font-size:12px;font-weight:700;color:var(--accent-dark)}
+.drawer-name{font-weight:800;font-size:13px;margin:0 0 6px;color:var(--ink)}
+.idle-line{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:12px;color:var(--muted)}
+.idle-line span.tag{background:#f5f8fc;border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.week-note-mini{margin-top:10px;font-size:13px}
+.week-note-mini summary{cursor:pointer;color:var(--accent-dark);font-weight:700}
+.week-note-mini p{margin:6px 0 0;color:#35536f}
+.badge{display:inline-flex;align-items:center;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700}
+@media(max-width:980px){.kpi-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.chart-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.kpi-strip{grid-template-columns:1fr}.hl-chip .t{white-space:normal}}
+
 </style>
 </head>
 <body>
-  <header class="site-header">
+    <header class="site-header">
     <div class="site-nav">
       <div class="brand">
         <h1>秀娟ㄟBOT助理工作紀錄</h1>
@@ -1006,7 +1097,8 @@ const todayISO=toISO(today);
 const currentFriday=fridayOf(today);
 
 let view="log";
-let selectedFriday=new Date(currentFriday);
+// 本週（當週週五）還沒有紀錄時，預設顯示最近有紀錄的一週
+let selectedFriday=hasLog(toISO(currentFriday)) ? new Date(currentFriday) : latestLoggedFriday();
 let viewMonth=new Date(today.getFullYear(), today.getMonth(), 1);
 let selectedDay=new Date(today.getFullYear(), today.getMonth(), today.getDate());
 
@@ -1061,6 +1153,519 @@ function renderNewBots(list){
 
 let logSide="shopee"; // 週誌目前顯示的分頁："shopee" 或 "xiangyi"，切換週次時保留
 
+
+/* =============================================================================
+ * 圖表版：以下 CHART 結構化資料全部取自上方 LOGS 的原文（週次 2026-11-27、2026-12-04、2026-12-11）。
+ * 每個數字都對應 src（LOGS 原文片段），載入時會檢查該片段確實存在於該週 LOGS，不符就在 console 警告。
+ * 矩陣格子的狀態：r=實際回報、s=依排程（沒看到結果）、w=有回報但沒完成／失敗、n=無動用；k=該格對應的原文紀錄索引。
+ * ============================================================================= */
+const CHART = {
+  "2026-12-11": {
+    days: ["12/7","12/8","12/9","12/10","12/11"],
+    shopee: {
+      ship: [
+        {v:100, src:"總數 100", tip:"7-11 2、全家 0、萊爾富 0、蝦皮 74、隔日 22、店到宅 2，總數 100\n壓縮檔已拿掉 2612054SHFKK9H"},
+        {v:39, src:"總數 39", tip:"7-11 1、全家 1、萊爾富 0、店到店 16、隔日 19、店到宅 2，總數 39"},
+        {v:34, src:"總數 34", tip:"原本總數 35，14:53 回到討論串\n拿掉超重單 261209E7S0SH7U 後改成隔日 20、總數 34"},
+        {v:29, src:"總數 29", tip:"7-11 1、全家 0、萊爾富 0、蝦皮 8、隔日 20、店到宅 0，總數 29"},
+        {v:25, src:"總數 25", tip:"7-11 0、全家 1、萊爾富 0、蝦皮 10、隔日 14、店到宅 0，總數 25"}
+      ],
+      restock: [
+        {label:"米粉補貨 12/7", v:531, unit:"包", src:"531 包", tip:"補貨建議 12 項共 531 包，約 9:00 傳到무무\n最多：粗米粉一公斤 109 包、紅袋細米粉 100 克 68 包、細米粉一公斤 67 包"},
+        {label:"米粉補貨 12/8", v:434, unit:"包", src:"434 包", sub:"取代 12/7 那份", tip:"12/8 再更新一次，取代前一天那份\n要補 12 項共 434 包，10:17 傳到무무\n最多：紅袋細米粉 100 克 80 包、粗米粉一公斤 73 包、粗米粉 100 克 52 包"},
+        {label:"自然風補貨 12/10", v:343, unit:"個", src:"343 個", tip:"自然風分頁已更新（60 天銷量 10/12–12/10）\n7 項要補、共 343 個，16:35 傳到무무\n茉莉香 119、甜橙香 73、花香 57、白桃香 43、日式咖哩牛 26、宮保雞丁 20、茄汁雞丁 5"}
+      ],
+      callouts: [
+        {cls:"amber", title:"滿額贈贈品剩餘", big:"32 包", text:"12/7 即期細米粉 100g 短版；帝兆決定贈品送完就直接結束活動", src:"剩 32 包"},
+        {cls:"blue", title:"新發票流程（12/8 起）", big:"HW20529780 ／ HW20529782", text:"12/8 酷澎發票 HW20529780（370 元）試跑成功；12/10 HW20529782 已插進隔日下午的檔案", src:"HW20529780"}
+      ],
+      kpi: [
+        {label:"本週出貨總件數", kind:"ship"},
+        {label:"補貨建議", value:"米粉 434 包", small:"· 自然風 343 個", sub:"米粉 12/7 <b>531 包</b> → 12/8 <b>434 包</b>；自然風 12/10 <b>7 項</b>", src:["434 包","343 個"]},
+        {label:"重要變更", value:"新發票流程上線", text:true, sub:"12/8 起：開發票 → 蝦皮+酷澎印發票 → 插進寄件+訂購單", color:"#8b5cc7", src:["新的發票流程"]},
+        {label:"活躍回報助理數", kind:"active"}
+      ],
+      cells: {
+        "蝦皮總管": [["r","100件",[1]],["r","39件",[2]],["r","34件",[3]],["r","29件",[4]],["r","25件",[5]]],
+        "7.下載蝦皮訂單": [["r","95筆",[1]],["r","32筆",[2]],["r","30筆",[3]],["r","24筆",[4]],["r","22筆",[5]]],
+        "14.01下載蝦皮隔日訂單": [["r","4筆",[1]],["r","5筆",[2]],["r","4筆",[3]],["r","6筆",[4]],["r","3筆",[5]]],
+        "蝦皮訂單+出貨單放在這裡": [["r","100件",[1]],["r","39件",[2]],["r","34件",[3]],["r","29件",[4]],["r","25件",[5]]],
+        "蝦皮聊天室": [["r","已回報",[1]],["r","已回報",[2]],["r","已回報",[3]],["r","回7位",[4]],["r","回2位",[5,6]]],
+        "蝦皮開發票": [["r","4張",[1]],["r","1張",[2]],["r","無需開",[3]],["r","2張",[4]],["r","無需開",[5]]],
+        "蝦皮MO+出貨": [["r","4筆",[1]],["r","1筆",[2]],["r","1筆",[3]],["r","1筆",[4]],["r","1筆",[5]]],
+        "蝦皮MO+回覆訊息": [["s","",[1]],["s","",[1]],["s","",[1]],["s","",[1]],["s","",[1]]],
+        "更新蝦皮起床上班了": [["r","531包",[1]],["r","434包",[2]],["s","",[4]],["r","343個",[3]],["n","",[]]],
+        "蝦皮1~2星評價": [["n","",[]],["n","",[]],["n","",[]],["n","",[]],["s","",[0]]],
+        "重新排列蝦皮訂單": [["r","95筆",[0]],["r","32筆",[0]],["r","30筆",[0]],["r","22筆",[0]],["r","21筆",[0]]],
+        "蝦皮聊天問GPT": [["r","擬稿",[0]],["r","擬稿",[0]],["r","擬稿",[0]],["r","擬稿",[0]],["r","擬稿",[0]]],
+        "蝦皮紅袋100克價格調整": [["r","剩32包",[0]],["n","",[]],["n","",[]],["n","",[]],["n","",[]]]
+      }
+    },
+    xiangyi: {
+      stores: [
+        {name:"大社", total:57166, src:["合計 33,640","叫貨總額 23,526"], parts:[
+          {d:"12/7", v:33640, t:"冷凍 4,070＋涼麵 1,600＋銷貨單 27,970"},
+          {d:"12/10", v:23526, t:"冷凍 1,450＋涼麵 800＋銷貨單 21,276"}]},
+        {name:"屏東", total:42452, src:["38,692","3,760"], parts:[
+          {d:"12/7", v:38692, t:"銷貨單 20261207002（含斷粉米粉 1 箱贈品）"},
+          {d:"12/9", v:3760, t:"冷凍 20261209001"}]},
+        {name:"永康", total:39040, src:["更正版 32,940","3,120"], parts:[
+          {d:"12/7", v:35920, t:"冷凍 2,980＋銷貨單 32,940（更正版）"},
+          {d:"12/10", v:3120, t:"冷凍 20261210003，客人已轉帳"}]},
+        {name:"汐止", total:15250, src:["15,250"], parts:[{d:"12/10", v:15250, t:"補打汐止 11:37 的叫貨，銷貨單 20261210011，客人已轉帳"}]},
+        {name:"德民", total:7380, src:["7,380"], parts:[{d:"12/9", v:7380, t:"銷貨單 20261209011，已匯款"}]},
+        {name:"屏東中央廚房", total:0, zero:"單價 0", src:["單價 0"], parts:[{d:"12/9", v:0, t:"肉品訂單 20261209002：豬腳圈、帶皮豬五花各 2 箱，單價 0"}]}
+      ],
+      amountNote: "金額＝LOGS 內各單據金額加總（永康 12/7 用更正版 32,940）；屏東中央廚房單價 0，不計金額。",
+      timeline: [
+        {st:"r", stores:["大社","屏東","永康"], note:"週末叫貨已打單", src:"週末叫貨已打單儲存"},
+        {st:"s", stores:[], note:"總管對話裡沒有訊息", src:"12/8 香藝總管對話裡沒有訊息"},
+        {st:"r", stores:["德民","屏東","屏東中央廚房"], note:"新單已在鼎新存好", src:"新單已在鼎新存好"},
+        {st:"r", stores:["大社","永康","汐止"], note:"含下午補打汐止", src:"下午補打汐止"},
+        {st:"s", stores:[], note:"沒有看到打單回報", src:"12/11 到整理時也沒有看到打單回報"}
+      ],
+      kpi: [
+        {label:"本週有回報打單日", value:"3", small:"天", sub:"12/7、12/9、12/10", color:"#2a9a6f", src:["12/7 上午","12/9 上午"]},
+        {label:"涵蓋門市", value:"6", small:"家", sub:"大社、屏東、永康、德民、屏東中央廚房、汐止", color:"#2a9a6f", src:["汐止"]},
+        {label:"已回報單據金額", value:"161,288", small:"元", sub:"5 家門市金額加總；中央廚房單價 0", color:"#2a9a6f", src:["合計 33,640"]},
+        {label:"本週狀態", value:"12/8、12/11 無回報", text:true, sub:"15:30 沒有新叫貨就不出聲，沒有寫成已完成", color:"#d39a2c", src:["12/8 香藝總管對話裡沒有訊息"]}
+      ],
+      cells: {
+        "7.下載香藝訂單": [["r","3家",[1]],["s","",[4]],["r","3家",[2]],["r","3家",[3]],["s","",[4]]],
+        "更新香藝Notion月銷量": [["n","",[]],["n","",[]],["n","",[]],["n","",[]],["s","",[0]]],
+        "香藝總管": [["r","3家",[0]],["n","",[]],["r","3張",[1]],["r","3家",[2]],["n","",[]]],
+        "香藝銷貨單圖片傳這裡": [["r","3家",[0]],["n","",[]],["r","1家",[0]],["r","2家",[0]],["n","",[]]]
+      }
+    },
+    hl: [
+      {d:"12/7–12/11", side:"shopee", t:"出貨 100／39／34／29／25 件，共 227 件", src:"12/7 100 件"},
+      {d:"12/8", side:"shopee", t:"新發票流程上線，HW20529780 試跑成功", src:"HW20529780"},
+      {d:"12/7–12/10", side:"shopee", t:"米粉補貨 531 → 434 包；自然風 343 個", src:"434 包"},
+      {d:"12/7", side:"shopee", t:"滿額贈贈品剩 32 包，送完即結束活動", src:"剩 32 包"},
+      {d:"12/7–12/10", side:"xiangyi", t:"香藝打單 3 天：大社、屏東、永康、德民、中央廚房、汐止", src:"補打汐止 15,250 元"},
+      {d:"12/10", side:"xiangyi", t:"補打汐止銷貨單 15,250 元", src:"15,250"}
+    ]
+  },
+
+  "2026-12-04": {
+    days: ["11/30","12/1","12/2","12/3","12/4"],
+    shopee: {
+      ship: [
+        {v:64, src:"總數 64", tip:"7-11 4（含 momo 2）、全家 0、萊爾富 0、店到店 41、隔日 16、店到家宅配 1、新竹 2（含 momo 1），總數 64\n之後規定件數圖不再列新竹、總數也不算新竹"},
+        {v:29, src:"總數 29", tip:"7-11 1、全家 0、萊爾富 0、蝦皮店到店 14、隔日 14、店到宅 0，總數 29"},
+        {v:48, src:"總數 48", tip:"7-11 1、全家 0、萊爾富 0、店到店 25、隔日 20、店到宅 2，總數 48\n後來拿掉「新竹-2.pdf」重新打包，傳到무무的仍是舊檔"},
+        {v:39, src:"總數 39", tip:"7-11 0、全家 0、萊爾富 0、店到店 19、隔日 20、店到宅 0，總數 39"},
+        {v:30, src:"總數 30", tip:"7-11 1、全家 1、萊爾富 0、店到店 8、隔日 19、店到宅 1，總數 30"}
+      ],
+      restock: [
+        {label:"米粉補貨 12/2", v:152, unit:"包", src:"合計 152 包", tip:"米粉 30 天（11/03–12/02）又更新一次\n總管算出 9 項要補、合計 152 包，16:39 已傳무무"},
+        {label:"米粉補貨 12/3", v:142, unit:"包", src:"合計 142 包", tip:"米粉頁再更新（11/04–12/03）\n總管算出 10 項要補、合計 142 包，13:01 已傳무무"},
+        {label:"1688 補貨 12/2", v:265, unit:"個", src:"265 個", tip:"1688 頁 45 天（10/19–12/02）已更新\n共 42 項、265 個，9:27 已傳무무"}
+      ],
+      callouts: [
+        {cls:"blue", title:"米粉 11/30 第一次更新", big:"10 個品項要補", text:"河粉和米線最急；原文沒有寫合計包數", src:"10 個品項要補"},
+        {cls:"amber", title:"月底記帳 11/30", big:"11 月總花費 200,990", text:"補記 6 筆進貨；進貨成本 154,840；另有 4 筆正數還沒記", src:"200,990"}
+      ],
+      kpi: [
+        {label:"本週出貨總件數", kind:"ship"},
+        {label:"補貨建議", value:"米粉 142 包", small:"· 1688 265 個", sub:"米粉 12/2 <b>152 包</b> → 12/3 <b>142 包</b>；1688 12/2 <b>42 項</b>", src:["合計 142 包","265 個"]},
+        {label:"重要事項", value:"月底記帳完成", text:true, sub:"11/30 補記 6 筆進貨；11 月總花費 200,990", color:"#8b5cc7", src:["補記了 6 筆進貨"]},
+        {label:"活躍回報助理數", kind:"active"}
+      ],
+      cells: {
+        "蝦皮總管": [["r","64件",[1]],["r","29件",[2]],["r","48件",[3]],["r","39件",[4]],["r","30件",[5]]],
+        "7.下載蝦皮訂單": [["r","59筆",[1]],["r","25筆",[2]],["r","已回報",[3]],["r","33筆",[4]],["r","22筆",[5]]],
+        "14.01下載蝦皮隔日訂單": [["r","2筆",[1]],["r","3筆",[2]],["r","補1筆",[3]],["r","8筆",[4]],["r","5筆",[5]]],
+        "蝦皮訂單+出貨單放在這裡": [["r","64件",[1]],["r","29件",[2]],["r","48件",[3]],["r","39件",[4]],["r","30件",[5]]],
+        "蝦皮聊天室": [["r","已回報",[1]],["r","已回報",[2]],["r","已回報",[3]],["r","已回報",[4]],["r","已回報",[5,6]]],
+        "蝦皮開發票": [["r","2張",[1]],["n","",[]],["r","3張",[2]],["r","1張",[3]],["r","1張",[4]]],
+        "蝦皮MO+出貨": [["r","3筆",[1]],["r","1筆",[2]],["r","2筆",[3]],["r","1筆",[4]],["r","2筆",[5]]],
+        "蝦皮MO+回覆訊息": [["w","未跑成",[1]],["s","",[2]],["s","",[2]],["s","",[2]],["s","",[2]]],
+        "更新蝦皮起床上班了": [["r","10項",[1]],["n","",[]],["r","42項",[2]],["r","142包",[4]],["n","",[]]],
+        "蝦皮1~2星評價": [["n","",[]],["n","",[]],["n","",[]],["n","",[]],["s","",[0]]],
+        "月底蝦皮記帳": [["r","6筆",[1]],["n","",[]],["n","",[]],["n","",[]],["n","",[]]],
+        "重新排列蝦皮訂單": [["r","已排好",[0]],["r","已排好",[0]],["r","已排好",[0]],["r","已排好",[0]],["r","已排好",[0]]],
+        "蝦皮聊天問GPT": [["r","擬稿",[0]],["r","擬稿",[0]],["r","擬稿",[0]],["r","擬稿",[0]],["r","擬稿",[0]]],
+        "蝦皮紅袋100克價格調整": [["r","週報",[0]],["n","",[]],["n","",[]],["n","",[]],["n","",[]]]
+      }
+    },
+    xiangyi: {
+      stores: [
+        {name:"永康", total:36180, src:["32,140","4,040"], parts:[
+          {d:"11/30", v:32140, t:"補打 11/29：冷凍 3,005＋銷貨單 29,135（更正後）"},
+          {d:"12/3", v:4040, t:"補打 12/2：冷凍 20261203003，客人已匯款 4,040"}]},
+        {name:"大社", total:35345, src:["合計 29,085","涼麵 20261203002（3,000）"], extra:"另有銷貨單 13,560 由帝兆自己處理，未列入", parts:[
+          {d:"11/30", v:29085, t:"補打 11/29：冷凍 2,130＋銷貨單 26,955"},
+          {d:"12/3", v:6260, t:"補打 12/2：冷凍 3,260＋涼麵 3,000；銷貨單 13,560 由帝兆自己處理"}]},
+        {name:"屏東店", total:32964, src:["31,784"], parts:[{d:"11/30", v:32964, t:"補打 11/29：冷凍 1,180＋銷貨單 31,784"}]},
+        {name:"屏東中央廚房", total:1500, src:["（1,500，帶皮豬五花 2 箱 A1 單價 0）"], parts:[{d:"11/30", v:1500, t:"訂單 20261130002（1,500，帶皮豬五花 2 箱 A1 單價 0）"}]}
+      ],
+      amountNote: "金額＝LOGS 內助理打單的單據金額加總；大社銷貨單 13,560 由帝兆自己處理，未列入。",
+      timeline: [
+        {st:"r", stores:["屏東店","屏東中央廚房","大社","永康"], note:"補打 11/29 漏掉的 4 家", src:"補打 11/29 漏掉的 4 家"},
+        {st:"s", stores:[], note:"沒有看到結果回報", src:"12/1、12/2、12/4 漏打檢查"},
+        {st:"s", stores:[], note:"沒有看到結果回報", src:"12/1、12/2、12/4 漏打檢查"},
+        {st:"r", stores:["大社","永康"], note:"補打 12/2 叫貨", src:"補打 12/2 叫貨"},
+        {st:"s", stores:[], note:"沒有看到結果回報", src:"12/1、12/2、12/4 漏打檢查"}
+      ],
+      kpi: [
+        {label:"本週有回報打單日", value:"2", small:"天", sub:"11/30、12/3", color:"#2a9a6f", src:["補打 11/29 漏掉的 4 家","補打 12/2 叫貨"]},
+        {label:"涵蓋門市", value:"4", small:"家", sub:"屏東店、屏東中央廚房、大社、永康", color:"#2a9a6f", src:["屏東中央廚房"]},
+        {label:"已回報單據金額", value:"105,989", small:"元", sub:"不含帝兆自行處理的大社銷貨單 13,560", color:"#2a9a6f", src:["合計 29,085"]},
+        {label:"本週狀態", value:"12/1、12/2、12/4 無回報", text:true, sub:"漏打檢查或 15:30 叫貨沒有看到結果回報", color:"#d39a2c", src:["12/1、12/2、12/4 漏打檢查"]}
+      ],
+      cells: {
+        "7.下載香藝訂單": [["r","4家",[1]],["s","",[3]],["s","",[3]],["r","2家",[2]],["s","",[3]]],
+        "更新香藝Notion月銷量": [["n","",[]],["s","",[1]],["n","",[]],["r","查詢",[2]],["s","",[1]]],
+        "香藝總管": [["r","4家",[0]],["r","轉達規定",[1]],["n","",[]],["r","已回報",[2]],["n","",[]]],
+        "香藝銷貨單圖片傳這裡": [["r","3家",[0]],["n","",[]],["n","",[]],["n","",[]],["n","",[]]]
+      }
+    },
+    hl: [
+      {d:"11/30", side:"shopee", t:"第一次更新米粉 30 天銷量，10 個品項要補", src:"10 個品項要補"},
+      {d:"11/30", side:"shopee", t:"月底記帳補記 6 筆，11 月總花費 200,990", src:"200,990"},
+      {d:"12/2", side:"shopee", t:"第一次更新 1688，補貨 42 項、265 個", src:"265 個"},
+      {d:"12/3", side:"shopee", t:"米粉再更新，10 項共 142 包", src:"合計 142 包"},
+      {d:"11/30–12/4", side:"shopee", t:"出貨 64／29／48／39／30 件，共 210 件", src:"11/30 64 件"},
+      {d:"11/30", side:"xiangyi", t:"補打 11/29 四家漏單；永康銷貨單更正為 29,135 元", src:"29,135"},
+      {d:"12/3", side:"xiangyi", t:"補打大社、永康 12/2 的叫貨", src:"補打 12/2 叫貨"}
+    ]
+  },
+
+  "2026-11-27": {
+    days: ["11/23","11/24","11/25","11/26","11/27"],
+    shopee: {
+      ship: [
+        {v:null, src:"11/23～11/27 的蝦皮出貨檔已打包傳무무", tip:"11/23～11/27 的蝦皮出貨檔已打包傳무무\nLOGS 沒有寫 11/23 的件數"},
+        {v:31, src:"共 31 件", tip:"31 件：蝦皮隔日 16、店到店 12，7-11、全家、店到宅各 1，沒有 momo"},
+        {v:30, src:"共 30 件", tip:"30 件：7-11 3（蝦皮 2＋momo 1）、全家 1、店到店 12、隔日 13、店到宅 1"},
+        {v:42, src:"共 42 件", tip:"42 件：店到店 26、隔日 14、7-11 1、店到家宅配 1，沒有 momo\n另有黑貓、嘉里各 1 件在壓縮檔裡，沒算進總數"},
+        {v:38, src:"總數 38", tip:"7-11 0、全家 2（含 momo 1）、萊爾富 0、蝦皮店到店 13、蝦皮隔日 21、店到家宅配 2，總數 38"}
+      ],
+      shipNote: "11/23 已打包傳무무，但 LOGS 沒有寫件數；合計只加總有寫件數的 4 天。",
+      restock: [
+        {label:"自然風補貨 11/27", v:2, unit:"包", src:"日式咖哩牛要補 2 包", tip:"十一月最後一個週五，自然風和樂客來的銷量、庫存都更新好了\n只有自然風的日式咖哩牛要補 2 包，樂客來庫存都夠"}
+      ],
+      callouts: [
+        {cls:"blue", title:"米粉、1688", big:"本週還沒跑", text:"第一次分別是 11/30、12/2", src:"本週還沒跑"},
+        {cls:"green", title:"採購未到貨 11/27", big:"只查詢、沒有改單", text:"粗大米米粉 500 克還差 25 包、細大米米粉 500 克還差 20 包、越南河粉寬版 500 克 40 包還沒到", src:"還差 25 包"}
+      ],
+      kpi: [
+        {label:"本週出貨總件數", kind:"ship"},
+        {label:"補貨建議", value:"自然風 2 包", small:"· 日式咖哩牛", sub:"11/27 自然風／樂客來更新；樂客來庫存都夠", src:["日式咖哩牛要補 2 包"]},
+        {label:"重要變更", value:"打包改為週一到週五", text:true, sub:"11/27 上午已改好，當天下午仍會跑", color:"#8b5cc7", src:["只在週一到週五跑"]},
+        {label:"活躍回報助理數", kind:"active"}
+      ],
+      cells: {
+        "蝦皮總管": [["n","",[]],["r","31件",[1]],["r","30件",[2]],["r","42件",[3]],["r","38件",[4,5,6,7,8]]],
+        "7.下載蝦皮訂單": [["r","72筆",[1]],["n","",[]],["r","27筆",[2]],["r","38筆",[3]],["r","32筆",[4]]],
+        "14.01下載蝦皮隔日訂單": [["r","4筆",[1]],["r","5筆",[2]],["r","2筆",[3]],["r","5筆",[4]],["r","5筆",[5]]],
+        "蝦皮訂單+出貨單放在這裡": [["n","",[]],["r","31件",[1]],["r","30件",[2]],["r","42件",[3]],["r","38件",[4]]],
+        "蝦皮聊天室": [["r","回3位",[1]],["r","回2位",[2]],["r","回4位",[3]],["r","已回報",[4]],["r","已回報",[5,6]]],
+        "蝦皮開發票": [["r","1張",[1]],["n","",[]],["n","",[]],["r","無需開",[2]],["r","無需開",[2,3]]],
+        "蝦皮MO+出貨": [["n","",[]],["r","無momo",[1]],["r","1件",[2]],["r","無momo",[1]],["r","1筆",[3]]],
+        "蝦皮MO+回覆訊息": [["n","",[]],["w","未跑成",[1]],["r","已回報",[2]],["n","",[]],["n","",[]]],
+        "更新蝦皮起床上班了": [["n","",[]],["n","",[]],["n","",[]],["n","",[]],["r","補2包",[1]]],
+        "蝦皮1~2星評價": [["n","",[]],["n","",[]],["n","",[]],["n","",[]],["s","",[0]]],
+        "重新排列蝦皮訂單": [["r","71筆",[0]],["n","",[]],["r","已排好",[1]],["r","已排好",[1]],["r","已排好",[1,2]]],
+        "蝦皮打採購、進貨單": [["n","",[]],["n","",[]],["n","",[]],["n","",[]],["r","查詢",[0]]]
+      }
+    },
+    xiangyi: {
+      stores: [],
+      amountNote: "本週 LOGS 沒有香藝打單金額；11/27 香藝總管重傳的是 11/26 的訂單／銷貨單，原文沒有寫金額。",
+      timeline: [
+        {st:"s", stores:[], note:"沒有看到結果回報", src:"本週漏打檢查"},
+        {st:"s", stores:[], note:"沒有看到結果回報", src:"本週漏打檢查"},
+        {st:"s", stores:[], note:"沒有看到結果回報", src:"本週漏打檢查"},
+        {st:"s", stores:[], note:"沒有看到結果回報", src:"本週漏打檢查"},
+        {st:"s", stores:[], note:"15:30 首次排程，沒有看到結果回報", src:"11/27 15:30", marks:["Notion 更新：2 項要補貨","重傳 11/26 訂單：大社、永康、苓雅","進貨單 20261126002：5,980 元"]}
+      ],
+      kpi: [
+        {label:"本週有回報打單日", value:"0", small:"天", sub:"漏打檢查與 15:30 叫貨都沒有看到結果回報", color:"#2a9a6f", src:["本週漏打檢查"]},
+        {label:"Notion 補貨", value:"2", small:"項", sub:"11/27 09:13 更新，10:17 已傳무무", color:"#2a9a6f", src:["要補貨兩項"]},
+        {label:"進貨單金額", value:"5,980", small:"元", sub:"進貨單 20261126002，蘋果濃縮 26 瓶", color:"#2a9a6f", src:["共 5,980 元"]},
+        {label:"本週狀態", value:"打單無回報", text:true, sub:"11/27 重傳 11/26 訂單：大社、永康、苓雅", color:"#d39a2c", src:["苓雅 005"]}
+      ],
+      cells: {
+        "7.下載香藝訂單": [["s","",[1]],["s","",[1]],["s","",[1]],["s","",[1]],["s","",[1,2]]],
+        "更新香藝Notion月銷量": [["n","",[]],["n","",[]],["n","",[]],["n","",[]],["r","2項",[1]]],
+        "香藝總管": [["n","",[]],["n","",[]],["n","",[]],["n","",[]],["r","重傳",[0,1,2]]],
+        "香藝採購、進貨": [["n","",[]],["n","",[]],["n","",[]],["n","",[]],["r","5,980元",[0]]]
+      }
+    },
+    hl: [
+      {d:"11/27", side:"shopee", t:"自然風／樂客來更新，只有日式咖哩牛要補 2 包", src:"日式咖哩牛要補 2 包"},
+      {d:"11/23–11/27", side:"shopee", t:"出貨檔已打包傳무무；11/27 共 38 件", src:"11/27 共 38 件"},
+      {d:"11/27", side:"shopee", t:"下午隔日到貨新增 5 筆，2:15 已通知무무", src:"下午隔日到貨新增 5 筆"},
+      {d:"11/27", side:"shopee", t:"聊天室 15:00 回了 2 位，待出貨 38 張沒有新的超重", src:"回了 2 位客人"},
+      {d:"11/27", side:"shopee", t:"14:30 打包排程改成只在週一到週五跑", src:"只在週一到週五跑"},
+      {d:"11/27", side:"xiangyi", t:"香藝 Notion 09:13 更新，兩項要補貨", src:"要補貨兩項"}
+    ]
+  }
+};
+
+/* ===== 圖表版：週誌渲染 ===== */
+const fmtNum = n => Number(n).toLocaleString("en-US");
+const esc = escapeHtml;
+const SVG_FONT = 'font-family="system-ui,-apple-system,Segoe UI,Noto Sans TC,PingFang TC,Microsoft JhengHei,sans-serif"';
+const WD = ["一","二","三","四","五"];
+
+// 檢查圖表資料的每個來源片段都存在於該週 LOGS 原文
+(function verifyChartSources(){
+  const bad=[];
+  const walk=(o,week,path)=>{
+    if(Array.isArray(o)){ o.forEach((x,i)=>walk(x,week,path+"["+i+"]")); return; }
+    if(o && typeof o==="object"){
+      for(const [k,v] of Object.entries(o)){
+        if(k==="src"){ const arr=Array.isArray(v)?v:[v]; const txt=JSON.stringify(LOGS[week]); arr.forEach(s=>{ if(!txt.includes(s)) bad.push(week+" "+path+" :: "+s); }); }
+        else walk(v,week,path+"."+k);
+      }
+    }
+  };
+  for(const [w,c] of Object.entries(CHART)) walk(c,w,"");
+  if(bad.length) console.warn("圖表資料來源檢查不符：", bad); else console.info("圖表資料來源檢查通過");
+  window.__chartSourceCheck = bad;
+})();
+
+function latestLoggedFriday(){
+  const ks=Object.keys(LOGS).filter(hasLog).sort();
+  return ks.length ? parseISO(ks[ks.length-1]) : new Date(currentFriday);
+}
+
+function activeCount(group){
+  const bots=[...(group.scheduled||[]), ...(group.onDemand||[])];
+  return { x: bots.filter(b=>(b.items||[]).some(i=>i.source==="report")).length, y: bots.length, idle:(group.idle||[]).length };
+}
+
+function renderKpis(iso, side, c){
+  const data=LOGS[iso];
+  return `<div class="kpi-strip">${c.kpi.map(k=>{
+    const color=k.color || (side==="xiangyi"?"#2a9a6f":"var(--primary)");
+    if(k.kind==="ship"){
+      const vals=c.ship.map(s=>s.v);
+      const known=vals.filter(v=>v!=null);
+      const total=known.reduce((a,b)=>a+b,0);
+      const max=Math.max(...known,1);
+      const bars=vals.map(v=>v==null?'<i style="height:3px;background:#e3e9ef"></i>':`<i class="${v===max?"top":""}" style="height:${Math.max(8,Math.round(v/max*100))}%"></i>`).join("");
+      const sub=CHART[iso].days.map((d,i)=>`${d} <b>${vals[i]==null?"—":vals[i]}</b>`).join(" · ");
+      return `<div class="kpi" style="--kc:${color}"><div class="k-label">${k.label}</div><div class="k-value">${fmtNum(total)} <small>件${known.length<vals.length?"（"+known.length+" 天）":""}</small></div><div class="mini-bars" aria-hidden="true">${bars}</div><div class="k-sub">${sub}</div></div>`;
+    }
+    if(k.kind==="active"){
+      const a=activeCount(data[side]||{});
+      const pct=a.y?Math.round(a.x/a.y*100):0;
+      return `<div class="kpi" style="--kc:${color}"><div class="k-label">活躍回報助理數</div><div class="k-value">${a.x} <small>/ ${a.y} 位</small></div>
+        <div style="height:8px;background:#e8f0f8;border-radius:99px;margin-top:8px;overflow:hidden"><div style="height:100%;width:${pct}%;background:${side==="xiangyi"?"#2a9a6f":"var(--primary)"};border-radius:99px"></div></div>
+        <div class="k-sub">清單中有實際回報的助理；另有 ${a.idle} 位本週沒有動用</div></div>`;
+    }
+    return `<div class="kpi" style="--kc:${color}"><div class="k-label">${esc(k.label)}</div><div class="k-value${k.text?" text":""}">${esc(k.value)}${k.small?` <small>${esc(k.small)}</small>`:""}</div><div class="k-sub">${k.sub||""}</div></div>`;
+  }).join("")}</div>`;
+}
+
+function renderHighlights(iso, side, c){
+  const data=LOGS[iso];
+  const chips=CHART[iso].hl.filter(h=>h.side===side).map((h,i)=>`<button type="button" class="hl-chip" data-hl="${i}" aria-expanded="false" title="點擊看原文"><span class="d">${esc(h.d)}</span><span class="t">${esc(h.t)}</span></button>`).join("");
+  const newBots=(data.newBots||[]).length?renderNewBots(data.newBots):"";
+  return `${newBots}<div class="hl-row" id="hl-row"><span class="hl-title">本週重點</span>${chips}</div>`;
+}
+
+function niceMax(v){
+  if(v<=0) return 1;
+  const steps=[1,2,5,10,20,25,50,100,200,250,500,1000,2000,5000,10000,20000,25000,50000];
+  for(const s of steps){ if(v/s<=5) return Math.ceil(v/s)*s; }
+  return Math.ceil(v/100000)*100000;
+}
+
+function svgShipBars(iso, c){
+  const days=CHART[iso].days;
+  const W=560,H=270,L=44,R=16,T=30,B=46;
+  const vals=c.ship.map(s=>s.v);
+  const known=vals.filter(v=>v!=null);
+  const max=niceMax(Math.max(...known,1));
+  const avg=known.reduce((a,b)=>a+b,0)/known.length;
+  const iw=W-L-R, ih=H-T-B;
+  const slot=iw/vals.length, bw=Math.min(58, slot*0.56);
+  const y=v=>T+ih-(v/max)*ih;
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="每日出貨件數長條圖" ${SVG_FONT}>`;
+  const ticks=5;
+  for(let i=0;i<=ticks;i++){
+    const v=max*i/ticks, yy=y(v);
+    s+=`<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" stroke="${i===0?"#c9d9e8":"#e8f0f8"}"/>`;
+    s+=`<text x="${L-8}" y="${yy+4}" text-anchor="end" font-size="11" fill="#7d97ad">${fmtNum(v)}</text>`;
+  }
+  const topIdx=vals.indexOf(Math.max(...known));
+  vals.forEach((v,i)=>{
+    const cx=L+slot*i+slot/2;
+    const d=days[i];
+    if(v==null){
+      s+=`<rect class="tip-target" tabindex="0" data-tip="${esc(d+"（"+WD[i]+"）\n"+c.ship[i].tip)}" x="${cx-bw/2}" y="${T+ih-26}" width="${bw}" height="26" rx="6" fill="#f3f6f9" stroke="#c9d7e4" stroke-dasharray="4 3"/>`;
+      s+=`<text x="${cx}" y="${T+ih-34}" text-anchor="middle" font-size="12" fill="#8aa0b3">無件數</text>`;
+    }else{
+      const yy=y(v), h=T+ih-yy;
+      s+=`<rect class="tip-target" tabindex="0" data-tip="${esc(d+"（"+WD[i]+"）出貨 "+v+" 件\n"+c.ship[i].tip)}" x="${cx-bw/2}" y="${yy}" width="${bw}" height="${h}" rx="6" fill="${i===topIdx?"#25649b":"#4a90cc"}"/>`;
+      s+=`<text x="${cx}" y="${yy-8}" text-anchor="middle" font-size="15" font-weight="800" fill="#243b53">${v}</text>`;
+    }
+    s+=`<text x="${cx}" y="${H-B+20}" text-anchor="middle" font-size="13" font-weight="700" fill="#426482">${d}</text>`;
+    s+=`<text x="${cx}" y="${H-B+36}" text-anchor="middle" font-size="11" fill="#7d97ad">（${WD[i]}）</text>`;
+  });
+  const ay=y(avg);
+  s+=`<line x1="${L}" x2="${W-R}" y1="${ay}" y2="${ay}" stroke="#e08a2e" stroke-width="2" stroke-dasharray="6 4"/>`;
+  const avgTxt="平均 "+(Math.round(avg*10)/10);
+  s+=`</svg>`;
+  return s;
+}
+
+function svgHBars(rows, opt={}){
+  const W=560, rowH=opt.rowH||46, T=8, L=opt.labelW||128, R=opt.rightW||96;
+  const H=T+rows.length*rowH+8;
+  const max=Math.max(...rows.map(r=>r.v||0),1);
+  const iw=W-L-R;
+  const palette=opt.palette||["#4a90cc","#25649b","#6aa7d8","#8bbbe3"];
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(opt.aria||"橫向條狀圖")}" ${SVG_FONT}>`;
+  rows.forEach((r,i)=>{
+    const cy=T+i*rowH+rowH/2;
+    const bh=24;
+    const w=r.v?Math.max(3, r.v/max*iw):0;
+    if(r.wrap){
+      s+=`<text x="${L-10}" y="${cy-1}" text-anchor="end" font-size="13" font-weight="700" fill="#243b53">${esc(r.label.slice(0,2))}</text>`;
+      s+=`<text x="${L-10}" y="${cy+14}" text-anchor="end" font-size="13" font-weight="700" fill="#243b53">${esc(r.label.slice(2))}</text>`;
+    }else{
+      s+=`<text x="${L-10}" y="${cy+(r.sub?-1:5)}" text-anchor="end" font-size="13" font-weight="700" fill="#243b53">${esc(r.label)}</text>`;
+      if(r.sub) s+=`<text x="${L-10}" y="${cy+14}" text-anchor="end" font-size="10" fill="#7d97ad">${esc(r.sub)}</text>`;
+    }
+    s+=`<rect x="${L}" y="${cy-bh/2}" width="${iw}" height="${bh}" rx="6" fill="#eef4fa"/>`;
+    if(w>0) s+=`<rect class="tip-target" tabindex="0" data-tip="${esc(r.tip||"")}" x="${L}" y="${cy-bh/2}" width="${w}" height="${bh}" rx="6" fill="${r.color||palette[i%palette.length]}"/>`;
+    else s+=`<rect class="tip-target" tabindex="0" data-tip="${esc(r.tip||"")}" x="${L}" y="${cy-bh/2}" width="${Math.min(iw,60)}" height="${bh}" rx="6" fill="#fff" stroke="#c9d7e4" stroke-dasharray="4 3"/>`;
+    s+=`<text x="${L+(w>0?w:Math.min(iw,60))+8}" y="${cy+5}" font-size="14" font-weight="800" fill="#243b53">${esc(r.valueText)}</text>`;
+  });
+  s+=`</svg>`;
+  return s;
+}
+
+function renderCallouts(list){
+  if(!list || !list.length) return "";
+  return `<div class="callouts">${list.map(c=>`<div class="callout ${c.cls||""}"><b>${esc(c.title)}</b><span class="big">${esc(c.big)}</span><div>${esc(c.text)}</div></div>`).join("")}</div>`;
+}
+
+function svgStoreTimeline(iso, c){
+  const days=CHART[iso].days;
+  const W=560, T=50, B=34, L=16, R=16;
+  const H=262;
+  const n=days.length, slot=(W-L-R)/n;
+  const colors={"大社":"#2a9a6f","屏東":"#3b82c4","屏東店":"#3b82c4","永康":"#d39a2c","德民":"#8b5cc7","汐止":"#d2557a","屏東中央廚房":"#4f9d97","苓雅":"#7d97ad"};
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="每日打單與回報分布圖" ${SVG_FONT}>`;
+  s+=`<line x1="${L+slot/2}" x2="${W-R-slot/2}" y1="${T-22}" y2="${T-22}" stroke="#d5e3f0" stroke-width="2"/>`;
+  c.timeline.forEach((t,i)=>{
+    const cx=L+slot*i+slot/2;
+    const tipLines=[days[i]+"（"+WD[i]+"）"+(t.st==="r"?" 有打單回報":" 無回報")+"："+t.note];
+    if(t.stores.length) tipLines.push("門市："+t.stores.join("、"));
+    if(t.marks) tipLines.push(...t.marks);
+    s+=`<rect class="tip-target" tabindex="0" data-tip="${esc(tipLines.join("\n"))}" x="${cx-slot/2+4}" y="${T-38}" width="${slot-8}" height="${H-T-B+42}" rx="10" fill="${t.st==="r"?"#f3fbf6":"#f8f9fb"}" stroke="${t.st==="r"?"#c6e6d3":"#e3e8ee"}"/>`;
+    s+=`<circle cx="${cx}" cy="${T-22}" r="9" fill="${t.st==="r"?"#2a9a6f":"#fff"}" stroke="${t.st==="r"?"#2a9a6f":"#b7c7d6"}" stroke-width="2"/>`;
+    if(t.st==="r") s+=`<path d="M${cx-4} ${T-22} l3 3 l5 -6" stroke="#fff" stroke-width="2" fill="none"/>`;
+    s+=`<text x="${cx}" y="${T+8}" text-anchor="middle" font-size="13" font-weight="700" fill="#426482">${days[i]}（${WD[i]}）</text>`;
+    let yy=T+20;
+    if(t.st==="r"){
+      t.stores.forEach(st=>{
+        s+=`<rect x="${cx-slot/2+11}" y="${yy}" width="${slot-22}" height="26" rx="13" fill="${colors[st]||"#7d97ad"}"/>`;
+        s+=`<text x="${cx}" y="${yy+18}" text-anchor="middle" font-size="${st.length>4?10.5:12.5}" font-weight="700" fill="#fff">${esc(st)}</text>`;
+        yy+=31;
+      });
+    }else{
+      s+=`<text x="${cx}" y="${yy+34}" text-anchor="middle" font-size="13" font-weight="700" fill="#9aabbb">無回報</text>`;
+      if(t.marks){
+        t.marks.forEach((m,j)=>{
+          s+=`<rect x="${cx-slot/2+8}" y="${yy+48+j*23}" width="${slot-16}" height="19" rx="6" fill="#eef4fa" stroke="#cfe1f2"/>`;
+          s+=`<text x="${cx}" y="${yy+61+j*23}" text-anchor="middle" font-size="8.5" fill="#244d70">${esc(m)}</text>`;
+        });
+      }
+    }
+    s+=`<text x="${cx}" y="${H-B+22}" text-anchor="middle" font-size="12" font-weight="800" fill="${t.st==="r"?"#1f7a4d":"#9aabbb"}">${t.st==="r"?t.stores.length+" 家":"—"}</text>`;
+  });
+  s+=`</svg>`;
+  return s;
+}
+
+function renderCharts(iso, side, c){
+  if(side==="shopee"){
+    const known=c.ship.filter(s=>s.v!=null);
+    const total=known.reduce((a,s)=>a+s.v,0);
+    const rows=c.restock.map(r=>({label:r.label, sub:r.sub, v:r.v, valueText:fmtNum(r.v)+" "+r.unit, tip:r.label+"："+fmtNum(r.v)+" "+r.unit+"\n"+r.tip}));
+    return `<div class="chart-grid">
+      <section class="panel"><div class="panel-head"><h3>每日出貨件數</h3><span class="ph-sub">打包傳무무的總件數 · 合計 ${fmtNum(total)} 件</span></div>
+        ${svgShipBars(iso, c)}
+        <div class="chart-legend"><span><i style="background:#4a90cc"></i>每日出貨件數</span><span><i class="avg"></i>平均 ${Math.round(known.reduce((a,x)=>a+x.v,0)/known.length*10)/10} 件${known.length<5?"（"+known.length+" 天）":""}</span></div>
+        ${c.shipNote?`<div class="chart-legend">${esc(c.shipNote)}</div>`:""}
+      </section>
+      <section class="panel"><div class="panel-head"><h3>補貨與重點指標</h3><span class="ph-sub">補貨建議數量（單位不同，僅看各自數量）</span></div>
+        ${rows.length?svgHBars(rows,{labelW:132, aria:"補貨建議橫向條狀圖"}):""}
+        ${renderCallouts(c.callouts)}
+      </section>
+    </div>`;
+  }
+  const rows=(c.stores||[]).map(st=>({
+    label:st.name, v:st.total,
+    sub: st.extra ? "另有帝兆自行處理" : undefined,
+    wrap: st.name.length>6,
+    valueText: st.total? fmtNum(st.total)+" 元" : (st.zero||"0 元"),
+    color:"#2a9a6f",
+    tip: st.name+"："+(st.total?fmtNum(st.total)+" 元":(st.zero||""))+"\n"+st.parts.map(p=>p.d+"　"+fmtNum(p.v)+" 元　"+p.t).join("\n")+(st.extra?"\n"+st.extra:"")
+  }));
+  const sum=(c.stores||[]).reduce((a,s)=>a+s.total,0);
+  return `<div class="chart-grid">
+    <section class="panel"><div class="panel-head"><h3>各門市叫貨金額</h3><span class="ph-sub">${rows.length?"合計 "+fmtNum(sum)+" 元 · 滑過長條看日期明細":"本週沒有打單金額"}</span></div>
+      ${rows.length?svgHBars(rows,{labelW:112, rightW:92, aria:"各門市叫貨金額橫向條狀圖"}):`<div style="padding:30px 0;text-align:center;color:#8aa0b3;font-size:13px">本週 LOGS 沒有香藝打單金額</div>`}
+      <div class="chart-legend">${esc(c.amountNote)}</div>
+    </section>
+    <section class="panel"><div class="panel-head"><h3>每日打單與回報分布</h3><span class="ph-sub">週一到週五 · 有打單回報的門市</span></div>
+      ${svgStoreTimeline(iso, c)}
+      <div class="chart-legend"><span><i style="background:#2a9a6f;border-radius:50%;width:10px"></i>有打單回報</span><span><i style="background:#fff;border:2px solid #b7c7d6;border-radius:50%;width:10px"></i>無回報（依排程）</span></div>
+    </section>
+  </div>`;
+}
+
+const expandedRows = new Set();
+
+function cellBadge(cell, side){
+  const [st,label]=cell;
+  if(st==="r") return `<span class="mb r${side==="xiangyi"?" g":""}">${esc(label||"已回報")}</span>`;
+  if(st==="s") return `<span class="mb s" title="依排程，沒有看到結果回報">○ 依排程</span>`;
+  if(st==="w") return `<span class="mb w">${esc(label||"未完成")}</span>`;
+  return `<span class="mb n">—</span>`;
+}
+
+function renderDrawer(bot){
+  const items=(bot.items||[]).map(it=>`<li class="${it.source==="report"?"":"sched"}"><div class="meta"><span class="time">${esc(it.time||"")}</span>${badge(it.source)}</div><div>${it.text}</div></li>`).join("");
+  return `<div class="drawer-inner"><p class="drawer-name">${esc(bot.name)}｜原文紀錄</p><ol>${items}</ol></div>`;
+}
+
+function renderMatrix(iso, side, c){
+  const group=LOGS[iso][side]||{};
+  const days=CHART[iso].days;
+  let rows="";
+  const section=(title,bots)=>{
+    if(!bots.length) return;
+    rows+=`<tr class="group"><td colspan="6">${title}</td></tr>`;
+    bots.forEach(bot=>{
+      const cells=(c.cells&&c.cells[bot.name]) || [["n","",[]],["n","",[]],["n","",[]],["n","",[]],["n","",[]]];
+      const key=iso+"|"+side+"|"+bot.name;
+      const open=expandedRows.has(key);
+      rows+=`<tr class="bot-row${open?" open":""}" data-bot="${esc(bot.name)}" data-key="${esc(key)}" tabindex="0" role="button" aria-expanded="${open}"><td class="name"><span class="caret">▸</span>${esc(bot.name)}${newBadge(bot.isNew)}</td>${cells.map(cl=>`<td>${cellBadge(cl,side)}</td>`).join("")}</tr>`;
+      rows+=`<tr class="drawer" data-drawer="${esc(key)}"${open?"":" hidden"}><td colspan="6">${renderDrawer(bot)}</td></tr>`;
+    });
+  };
+  section("固定排程", group.scheduled||[]);
+  section("有需要才用", group.onDemand||[]);
+  const idle=(group.idle||[]);
+  return `<section class="panel matrix-panel">
+    <div class="panel-head"><h3>本週 BOT 執行矩陣</h3><span class="ph-sub">${side==="xiangyi"?"香藝":"蝦皮"} · 點擊任一列可展開原文紀錄</span></div>
+    <div class="mx-legend"><span><span class="p">100件</span> 實際回報（點擊列可看明細）</span><span>○ 依排程</span><span>— 無動用</span></div>
+    <div class="matrix-wrap"><table class="matrix"><thead><tr><th class="bot">BOT</th>${days.map((d,i)=>`<th>${WD[i]}<br><span style="font-weight:600">${d}</span></th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
+    ${idle.length?`<div class="idle-line"><span>本週沒有看到動用：</span>${idle.map(n=>`<span class="tag">${esc(n)}</span>`).join("")}</div>`:""}
+    <details class="week-note-mini"><summary>本週說明（原文）</summary><p>${esc(LOGS[iso].note||"")}</p>${LOGS[iso].highlights?`<ul style="margin:6px 0 0;padding-left:1.2em;color:#35536f">${LOGS[iso].highlights.map(h=>"<li>"+esc(h)+"</li>").join("")}</ul>`:""}</details>
+  </section>`;
+}
+
 function renderSideSwitch(){
   const btn=(side,label)=>`<button type="button" role="tab" id="side-${side}" data-side="${side}" aria-controls="side-panel" aria-selected="${logSide===side}" aria-pressed="${logSide===side}">${label}</button>`;
   return `
@@ -1069,32 +1674,11 @@ function renderSideSwitch(){
         ${btn("shopee","蝦皮")}
         ${btn("xiangyi","香藝")}
       </div>
-      <span class="side-caption">有固定排程的助理，以及本週有回報的臨時工作</span>
+      <span class="side-caption">點擊重點或 BOT 列可展開原文明細</span>
     </div>`;
 }
 
-function renderGroup(title, countText, group){
-  const cards=(group.scheduled||[]).map(bot=>`
-    <article class="card">
-      <h4>${bot.name}${newBadge(bot.isNew)}</h4>
-      ${renderItems(bot.items)}
-    </article>`).join("");
-  const demand=(group.onDemand||[]).map(bot=>`
-    <article class="card">
-      <h4>${bot.name}${newBadge(bot.isNew)}</h4>
-      ${renderItems(bot.items)}
-    </article>`).join("");
-  const idle=(group.idle||[]).map(n=>`<span>${n}</span>`).join("");
-  return `
-    <section class="section" id="side-panel" role="tabpanel" aria-labelledby="side-${logSide}" aria-label="${title}">
-      <div class="cards">${cards}</div>
-      <div class="ondemand">
-        <h4>有需要才用</h4>
-        ${demand || "<p class='idle'>這一週沒有看到這類助理的實際回報。</p>"}
-        ${idle?`<p class="idle">本週沒有看到動用：</p><div class="idle-tags">${idle}</div>`:""}
-      </div>
-    </section>`;
-}
+let latestLoggedISO="";
 
 function renderLog(){
   const fri=selectedFriday;
@@ -1109,32 +1693,86 @@ function renderLog(){
 
   const data=LOGS[iso];
   const box=$("log-content");
-  if(!data || data.empty){
+  if(!data || data.empty || !CHART[iso]){
     const reason=(data && data.note) ? data.note : "這週還沒有紀錄。";
-    box.innerHTML=`<div class="empty-card"><h3>這週還沒有紀錄</h3><p>${reason}</p></div>`;
+    box.innerHTML=`<div class="empty-card"><h3>這週還沒有紀錄</h3><p>${esc(reason)}</p></div>`;
     return;
   }
-  const hasIntro=!!(data.note || (data.newBots&&data.newBots.length) || (data.highlights&&data.highlights.length));
-  const note=hasIntro?`<div class="week-note"><strong>本週說明</strong>${renderNewBots(data.newBots)}${data.note||""}${
-    data.highlights?`<ul>${data.highlights.map(h=>"<li>"+h+"</li>").join("")}</ul>`:""
-  }</div>`:"";
-  const empty={scheduled:[],onDemand:[],idle:[]};
-  box.innerHTML=note
-    + renderSideSwitch()
-    + (logSide==="xiangyi"
-        ? renderGroup("香藝", "", data.xiangyi||empty)
-        : renderGroup("蝦皮", "", data.shopee||empty));
+  const c=CHART[iso][logSide];
+  box.innerHTML=renderSideSwitch()
+    + `<div id="side-panel" role="tabpanel" aria-labelledby="side-${logSide}">`
+    + renderKpis(iso, logSide, c)
+    + renderHighlights(iso, logSide, c)
+    + renderCharts(iso, logSide, c)
+    + renderMatrix(iso, logSide, c)
+    + `</div>`;
+}
+
+// tooltip
+const tipEl=document.createElement("div");
+tipEl.id="chart-tip"; tipEl.hidden=true; tipEl.setAttribute("role","tooltip");
+document.body.appendChild(tipEl);
+function showTip(t, x, y){
+  tipEl.textContent=t.getAttribute("data-tip")||"";
+  if(!tipEl.textContent){ tipEl.hidden=true; return; }
+  tipEl.hidden=false;
+  const r=tipEl.getBoundingClientRect();
+  let left=x+14, top=y+14;
+  if(left+r.width>window.innerWidth-8) left=x-r.width-14;
+  if(top+r.height>window.innerHeight-8) top=y-r.height-14;
+  tipEl.style.left=Math.max(4,left)+"px"; tipEl.style.top=Math.max(4,top)+"px";
+}
+document.addEventListener("mousemove",e=>{ const t=e.target.closest && e.target.closest("[data-tip]"); if(t) showTip(t,e.clientX,e.clientY); else tipEl.hidden=true; });
+document.addEventListener("focusin",e=>{ const t=e.target.closest && e.target.closest("[data-tip]"); if(t){ const r=t.getBoundingClientRect(); showTip(t,r.right,r.top);} });
+document.addEventListener("focusout",()=>{ tipEl.hidden=true; });
+
+function toggleRow(tr){
+  const key=tr.dataset.key;
+  const drawer=[...document.querySelectorAll("tr.drawer")].find(d=>d.dataset.drawer===key);
+  const open=!tr.classList.contains("open");
+  tr.classList.toggle("open",open);
+  tr.setAttribute("aria-expanded",String(open));
+  if(drawer) drawer.hidden=!open;
+  if(open) expandedRows.add(key); else expandedRows.delete(key);
 }
 
 $("log-content").addEventListener("click",e=>{
-  const b=e.target.closest("button[data-side]");
-  if(!b) return;
-  const side=b.dataset.side;
-  if(side===logSide) return;
-  logSide=side;
-  renderLog();
-  const again=$("side-"+side);
-  if(again) again.focus({preventScroll:true});
+  const b=e.target.closest(".side-toggle button[data-side]");
+  if(b){
+    const side=b.dataset.side;
+    if(side===logSide) return;
+    logSide=side;
+    expandedRows.clear();
+    renderLog();
+    const again=$("side-"+side);
+    if(again) again.focus({preventScroll:true});
+    return;
+  }
+  const chip=e.target.closest(".hl-chip");
+  if(chip){
+    const row=$("hl-row");
+    const wasOpen=chip.getAttribute("aria-expanded")==="true";
+    row.querySelectorAll(".hl-chip").forEach(x=>x.setAttribute("aria-expanded","false"));
+    const old=row.querySelector(".hl-detail"); if(old) old.remove();
+    if(!wasOpen){
+      chip.setAttribute("aria-expanded","true");
+      const iso=toISO(selectedFriday);
+      const list=CHART[iso].hl.filter(h=>h.side===logSide);
+      const h=list[+chip.dataset.hl];
+      const orig=(LOGS[iso].highlights||[]).filter(o=>o.includes(h.src));
+      const div=document.createElement("div");
+      div.className="hl-detail";
+      div.innerHTML=`<b>原文：</b>${(orig.length?orig:[h.t]).map(o=>esc(o)).join("<br>")}`;
+      row.appendChild(div);
+    }
+    return;
+  }
+  const tr=e.target.closest("tr.bot-row");
+  if(tr) toggleRow(tr);
+});
+$("log-content").addEventListener("keydown",e=>{
+  const tr=e.target.closest && e.target.closest("tr.bot-row");
+  if(tr && (e.key==="Enter"||e.key===" ")){ e.preventDefault(); toggleRow(tr); }
 });
 
 function chipsFor(d){

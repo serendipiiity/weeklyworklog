@@ -269,7 +269,8 @@ tr.drawer .drawer-inner{padding:10px 14px 12px 30px;border-bottom:1px solid #e8f
 .receipt .r-tag{font-size:11px;font-weight:800;border-radius:999px;padding:1px 8px;font-family:system-ui,-apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
 .receipt .r-tag.new{background:#ffe8ea;color:#c0242c;border:1px solid #f3a0a6}
 .receipt .r-tag.cur{background:#e3f0fb;color:#1f5f99;border:1px solid #bcd8f1}
-.receipt .r-date{display:block;text-align:center;font-size:32px;font-weight:800;letter-spacing:1px;margin:16px 0 2px;line-height:1.2}
+.receipt .r-date{display:flex;justify-content:center;align-items:baseline;gap:6px;text-align:center;font-size:28px;font-weight:800;letter-spacing:.5px;padding-left:.5px;margin:16px 0 4px;line-height:1.2;white-space:nowrap}
+.receipt .r-date .r-dow{font-size:24px;letter-spacing:0}
 .receipt .r-range{display:block;text-align:center;font-size:14px;color:var(--r-muted);margin:0 0 12px}
 .receipt .r-dash{display:block;border-top:2px dashed #444;margin:10px 0}
 .receipt .r-line{display:flex;justify-content:space-between;gap:8px;font-size:15px;line-height:1.7}
@@ -281,7 +282,7 @@ tr.drawer .drawer-inner{padding:10px 14px 12px 30px;border-bottom:1px solid #e8f
 .receipt .r-bullets li::before{content:"・"}
 .receipt .r-foot{display:block;text-align:center;font-size:14px;font-weight:700;margin:2px 0 6px}
 @media(max-width:1000px){.receipt-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.receipt-grid{grid-template-columns:1fr;gap:22px}.receipt .r-date{font-size:28px}.receipt .r-title{font-size:20px}.archive-head h2{font-size:22px}}
+@media(max-width:640px){.receipt-grid{grid-template-columns:1fr;gap:22px}.receipt .r-date{font-size:25px}.receipt .r-date .r-dow{font-size:21px}.receipt .r-title{font-size:20px}.archive-head h2{font-size:22px}}
 
 </style>
 </head>
@@ -1608,7 +1609,8 @@ function receiptBullets(iso){
 function renderReceipt(iso, newestISO){
   const fri=parseISO(iso);
   const mon=mondayOf(fri), sun=sundayOf(fri);
-  const dateTxt=fri.getFullYear()+"/"+pad(fri.getMonth()+1)+"/"+pad(fri.getDate())+"（五）";
+  const dateNum=fri.getFullYear()+"/"+pad(fri.getMonth()+1)+"/"+pad(fri.getDate());
+  const dateTxt=dateNum+" (五)";
   const range="區間："+fmtShort(mon)+" ~ "+fmtShort(sun);
   const isNewest=iso===newestISO;
   const isCurrent=iso===toISO(selectedFriday);
@@ -1618,7 +1620,7 @@ function renderReceipt(iso, newestISO){
     <span class="r-stars" aria-hidden="true">${RECEIPT_STARS}</span>
     <span class="r-title">週誌明細</span>
     <span class="r-stars" aria-hidden="true">${RECEIPT_STARS}</span>
-    <span class="r-date">${dateTxt}</span>
+    <span class="r-date"><span>${dateNum}</span><span class="r-dow">(五)</span></span>
     <span class="r-range">${esc(range)}</span>
     <span class="r-dash" aria-hidden="true"></span>
     <span class="r-line"><span class="k">蝦皮出貨：</span><span class="v">${esc(receiptShip(iso))}</span></span>

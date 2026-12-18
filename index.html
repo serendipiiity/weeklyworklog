@@ -1611,7 +1611,8 @@ function renderReceipt(iso, newestISO){
   const mon=mondayOf(fri), sun=sundayOf(fri);
   const dateNum=fri.getFullYear()+"/"+pad(fri.getMonth()+1)+"/"+pad(fri.getDate());
   const dateTxt=dateNum+" (五)";
-  const range="區間："+fmtShort(mon)+" ~ "+fmtShort(sun);
+  const fmtR=d=>(d.getMonth()+1)+"/"+d.getDate()+"("+WEEKDAY_NAMES[d.getDay()]+")";
+  const range="區間："+fmtR(mon)+" ~ "+fmtR(sun);
   const isNewest=iso===newestISO;
   const isCurrent=iso===toISO(selectedFriday);
   const bullets=receiptBullets(iso);
